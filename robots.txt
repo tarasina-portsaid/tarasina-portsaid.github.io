@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tarasina-portsaid.github.io/sitemap.xml
