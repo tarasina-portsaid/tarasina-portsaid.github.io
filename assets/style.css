@@ -1380,3 +1380,15 @@ button { font-size: 18px; }
 .app-results .arow-s { font-size: 14px; color: var(--fg3); }
 .contact-strip .contact-text { display: flex; flex-direction: column; gap: 6px; max-width: 46ch; }
 .contact-strip .contact-note { margin: 0; font-size: 16px; color: var(--fg2); }
+
+/* قسم بطولات شعب بورسعيد */
+.heroes-page .h-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin:24px 0}
+.h-card{margin:0;background:#fff;border:1px solid #e6e0d8;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.h-card img{width:100%;height:auto;display:block;background:#f4f1ec}
+.h-card figcaption{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.h-cap{font-weight:700;font-size:.95rem;line-height:1.7}
+.h-eg{font-size:.9rem;line-height:1.8;color:#3c3c3c}
+.h-src{font-size:.78rem;color:#8a7f74}
+.h-flag{font-size:.78rem;color:#8c1d18}
+.h-needs{margin:12px 0 40px;padding-inline-start:22px;line-height:2}
+@media(max-width:520px){.heroes-page .h-grid{grid-template-columns:1fr;gap:16px}}
