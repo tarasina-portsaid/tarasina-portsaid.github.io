@@ -11,6 +11,16 @@
   function open(i){ lastFocus=document.activeElement; show(i); lb.hidden=false; document.body.style.overflow='hidden';
     document.getElementById('mudlbc').focus(); }
   function close(){ lb.hidden=true; document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
+  document.querySelectorAll('.mud-facade').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box=btn.parentNode, f=document.createElement('iframe');
+      f.src=btn.getAttribute('data-embed');
+      f.title=btn.getAttribute('aria-label')||'';
+      f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture');
+      f.setAttribute('allowfullscreen','');
+      box.innerHTML=''; box.appendChild(f);
+    });
+  });
   document.querySelectorAll('.mud-fig').forEach(function(b){
     b.addEventListener('click', function(){ open(parseInt(b.dataset.i,10)||0); });
   });
