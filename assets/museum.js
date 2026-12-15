@@ -30,11 +30,17 @@
     var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting) en.target.classList.add('in'); }); },{rootMargin:'0px 0px 18% 0px', threshold:0.01});
     els.forEach(function(el){ io.observe(el); });
   } else { els.forEach(function(el){ el.classList.add('in'); }); }
-  var counter=document.getElementById('mud-cur');
+  var counter=document.getElementById('mud-cur'), badge=counter?counter.parentNode:null;
   if('IntersectionObserver' in window && counter){
+    var seen=0;
     var io2=new IntersectionObserver(function(es){
-      es.forEach(function(en){ if(en.isIntersecting){ counter.textContent=en.target.dataset.pos; } });
-    },{threshold:0.55});
+      es.forEach(function(en){
+        if(en.isIntersecting){ counter.textContent=en.target.dataset.pos; seen++; }
+        else { seen=Math.max(0,seen-1); }
+      });
+      if(badge) badge.style.opacity = seen>0 ? '1' : '0';
+    },{threshold:0.4});
     els.forEach(function(el){ io2.observe(el); });
+    if(badge) badge.style.opacity='0';
   }
 })();

@@ -1693,7 +1693,7 @@ body:has(.h56) .h56 { padding-top: 6px; }
 .mud-nav { display: flex; gap: 26px; justify-content: center; flex-wrap: wrap; padding: 26px 20px 0; }
 .mud-nav a { color: #B9975E; text-decoration: none; font-size: 14.5px; border-bottom: 1px solid transparent; padding-bottom: 3px; }
 .mud-nav a:hover, .mud-nav a:focus-visible { color: #F0E2C9; border-bottom-color: #B9975E; }
-.mud-counter { position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 60; background: rgba(20,17,14,.86); border: 1px solid rgba(185,151,94,.4); color: #D9C9A8; font-size: 12.5px; padding: 5px 11px; border-radius: 20px; font-variant-numeric: tabular-nums; }
+.mud-counter { transition: opacity .4s ease; position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 60; background: rgba(20,17,14,.86); border: 1px solid rgba(185,151,94,.4); color: #D9C9A8; font-size: 12.5px; padding: 5px 11px; border-radius: 20px; font-variant-numeric: tabular-nums; }
 .mud-sec { padding-top: 76px; }
 .mud-sec-h { border-top: 1px solid rgba(185,151,94,.25); padding-top: 26px; margin-bottom: 46px; text-align: center; }
 .mud-sec-h h2 { font-family: "Aref Ruqaa", "Noto Naskh Arabic", serif; font-size: 34px; font-weight: 400; color: #F2E6D2; margin: 0 0 8px; }
