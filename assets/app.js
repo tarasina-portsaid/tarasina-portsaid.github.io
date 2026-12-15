@@ -793,7 +793,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) { close(); } });
   imgs.forEach(function (im) {
     var card = im.closest('a');
-    var src = function () { return im.currentSrc || im.src; };
+    var src = function () { return im.getAttribute('data-poster') || im.currentSrc || im.src; };
     if (card) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'rzoom'; b.setAttribute('aria-label', 'تكبير البوستر');
