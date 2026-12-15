@@ -1,7 +1,7 @@
 /* تراسينه — service worker
    بيخزّن صفحات الموقع وأصوله بعد أول زيارة عشان يفتح أوفلاين.
    الإصدار في V: لو غيّرت الاستراتيجية زوّد الرقم عشان الكاش القديم يتمسح. */
-const V = 'ts-v2';
+const V = 'ts-v3';
 const CORE = 'ts-core-' + V;
 const PAGES = 'ts-pages-' + V;
 const IMG = 'ts-img-' + V;
