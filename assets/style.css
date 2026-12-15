@@ -1256,7 +1256,8 @@ button { font-size: 18px; }
 .dist-num { font-size: 1.05em; color: var(--link, #5E241A); font-variant-numeric: tabular-nums; }
 .dist-sub { font-size: .92em; color: var(--ink-2, #4A3626); }
 .dist-go { margin-top: 6px; font-size: .92em; color: var(--link, #5E241A); }
-.reg-tools { display: grid; gap: 10px; grid-template-columns: 1fr; margin: 16px 0 12px; }
+.reg-tools { display: grid; gap: 10px; grid-template-columns: minmax(0,1fr); margin: 16px 0 12px; }
+.reg-tools > *, .reg-tools label, .reg-tools input, .reg-tools select { min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box; }
 .reg-tools label { display: flex; flex-direction: column; gap: 4px; font-size: .92em; color: var(--ink-2, #4A3626); }
 .reg-tools input, .reg-tools select { font: inherit; font-size: 1rem; padding: 10px 12px; border-radius: 10px;
   border: 1px solid var(--hair, rgba(154,43,35,.28)); background: rgba(255,252,246,.96); color: var(--ink, #241A10); }
@@ -1299,7 +1300,7 @@ button { font-size: 18px; }
 .grade-b { background: #E6DCCB; color: #3B2A18; border-color: #B99E74; }
 .grade-c { background: #EFE7DA; color: #4A3626; border-color: #C9B79B; }
 .reg-note { margin-top: 10px; }
-@media (min-width: 720px) { .reg-tools { grid-template-columns: 2fr 1fr 1fr auto; align-items: end; } }
+@media (min-width: 720px) { .reg-tools { grid-template-columns: minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto; align-items: end; } .reg-tools .reg-count { width: auto; } }
 @media (min-width: 1024px) { .reg-table { font-size: 18px; } }
 
 /* ===== وضوح أعلى: ظل خفيف للبوكسات البيضا ===== */
