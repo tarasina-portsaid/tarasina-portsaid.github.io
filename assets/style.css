@@ -1420,3 +1420,24 @@ button { font-size: 18px; }
 }
 .hbx-n{direction:ltr;unicode-bidi:isolate}
 @media(max-width:520px){.hbx img{max-height:calc(100vh - 190px)}}
+
+/* ===== بنود المحتوى الجديدة (من الكتابين) ===== */
+.cb { margin-top: 26px; }
+.cb-sec { margin: 0 0 22px; }
+.cb-item { background: var(--card, #fff); border: 1px solid var(--hair, rgba(154,43,35,.16));
+  border-radius: 12px; padding: 14px 16px; margin: 0 0 12px; }
+.cb-item p { margin: 0 0 10px; line-height: 1.95; font-size: 1.02rem; color: var(--ink, #241A10); }
+.cb-item p:last-child { margin-bottom: 0; }
+.cb-h { margin: 0 0 8px; font-size: 1.06rem; line-height: 1.5; color: var(--ink-head, #1A0F08); }
+.cb-told { border-inline-start: 4px solid rgba(199,154,78,.85); background: rgba(246,236,220,.55); }
+.cb-lbl { display: inline-block; font-size: .86rem; font-weight: 700; color: #7A5312;
+  background: #F3E3C9; border-radius: 999px; padding: 2px 10px; margin: 0 0 8px !important; }
+.cb-dlist { margin: 8px 0 0; padding-inline-start: 20px; }
+.cb-dlist li { margin: 0 0 12px; line-height: 1.9; }
+.cb-dispute { background: rgba(154,43,35,.05); border: 1px solid rgba(154,43,35,.18);
+  border-radius: 12px; padding: 14px 16px; }
+@media (max-width: 520px) {
+  .cb-item, .cb-dispute { padding: 12px 12px; }
+  .cb-item p { font-size: 1rem; line-height: 1.9; }
+  .cb-h { font-size: 1rem; }
+}
