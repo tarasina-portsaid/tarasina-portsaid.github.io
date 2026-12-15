@@ -1592,3 +1592,166 @@ body:has(.h56) .h56 { padding-top: 6px; }
 .and-cta-go { position:absolute; inset-inline-end:16px; top:50%; transform:translateY(-50%); font-size:22px; color:#9A2B23; }
 .and-src { margin:30px 0 0; padding-top:14px; border-top:1px solid rgba(154,43,35,.18); font-size:15px; color:var(--fg3); }
 @media (max-width:700px) { .and-head { grid-template-columns:1fr; gap:14px; } .and-portrait { max-width:220px; margin:0 auto; } .and-h { font-size:20px; } .and-sub { padding-inline-start:0; } .and-sec { margin-top:26px; } }
+
+/* صفحة المصور — الشهادة المصورة (تصميم متحفي) */
+.mus { max-width: 1080px; margin: 0 auto; }
+.mus-hero { text-align: center; padding: 8px 0 0; }
+.mus-kicker { font-size: 13px; letter-spacing: .08em; color: #8a6a33; margin: 0 0 10px; text-transform: none; }
+.mus-title { font-family: "Aref Ruqaa", "Noto Naskh Arabic", serif; font-size: 44px; line-height: 1.25; color: var(--ink); margin: 0 0 10px; font-weight: 400; }
+.mus-role { font-size: 15px; color: #7A5312; margin: 0 0 22px; }
+.mus-intro { max-width: 720px; margin: 0 auto; text-align: start; font-family: "Noto Naskh Arabic", serif; font-size: 18.5px; line-height: 2.05; color: var(--fg2); }
+.mus-intro p { margin: 0 0 14px; }
+.mus-warn { max-width: 860px; margin: 26px auto 0; padding: 12px 18px; border: 1px solid rgba(154,43,35,.26); border-inline-start: 3px solid #9A2B23; background: rgba(154,43,35,.045); border-radius: 6px; }
+.mus-warn b { display: block; font-family: "IBM Plex Sans Arabic", sans-serif; font-size: 15px; color: #8E2118; margin-bottom: 4px; letter-spacing: .02em; }
+.mus-warn p { margin: 0; font-size: 15.5px; line-height: 1.85; color: var(--fg2); }
+.mus-nav { position: sticky; top: 0; z-index: 30; display: flex; gap: 26px; justify-content: center; flex-wrap: wrap; margin: 30px 0 4px; padding: 12px 10px; background: rgba(247,238,218,.97); border-block: 1px solid rgba(154,43,35,.18); }
+.mus-nav a { font-size: 15.5px; color: #7A5312; text-decoration: none; padding-bottom: 2px; border-bottom: 1px solid transparent; }
+.mus-nav a:hover, .mus-nav a:focus-visible { border-bottom-color: #9A2B23; color: #8E2118; }
+.mus-sec { padding: 34px 0 4px; border-top: 1px solid rgba(154,43,35,.10); margin-top: 30px; }
+.mus-sec:first-of-type { border-top: 0; margin-top: 18px; }
+.mus-h { font-family: "IBM Plex Sans Arabic", sans-serif; font-size: 27px; font-weight: 700; color: var(--ink); margin: 0 0 4px; letter-spacing: 0; }
+.mus-sub { font-size: 14.5px; color: #7A5312; margin: 0 0 20px; }
+.mus-p { font-family: "Noto Naskh Arabic", serif; font-size: 18px; line-height: 2; color: var(--fg2); }
+.mus-ph { color: #a2907a; font-style: italic; }
+.mus-pull { margin: 18px 0 0; padding: 10px 20px; border-inline-start: 3px solid #9A2B23; font-family: "Noto Naskh Arabic", serif; font-size: 19px; line-height: 1.95; color: var(--ink); }
+.mus-tl { list-style: none; margin: 0; padding: 0; }
+.mus-tl li { position: relative; padding: 0 0 20px; margin: 0; }
+.mus-tl li::before { content: ''; position: absolute; inset-inline-start: 0; top: 11px; width: 7px; height: 7px; border-radius: 50%; background: #9A2B23; }
+.mus-tl li::after { content: ''; position: absolute; inset-inline-start: 3px; top: 24px; bottom: 0; width: 1px; background: rgba(154,43,35,.22); }
+.mus-tl li:last-child::after { display: none; }
+.mus-tl-h { display: flex; gap: 12px; align-items: baseline; padding-inline-start: 22px; }
+.mus-tl-y { font-size: 14.5px; font-weight: 700; color: #8E2118; min-width: 46px; }
+.mus-tl-l { font-size: 17px; color: var(--ink); font-family: "IBM Plex Sans Arabic", sans-serif; }
+.mus-tl-t { font-size: 16px; line-height: 1.9; color: var(--fg2); margin: 4px 0 0; padding-inline-start: 22px; }
+.mus-docs { display: grid; gap: 16px; }
+.mus-doc { border: 1px solid rgba(154,43,35,.16); border-radius: 6px; padding: 14px 18px; background: rgba(250,242,226,.75); }
+.mus-doc-k { display: block; font-size: 13.5px; color: #7A5312; margin-bottom: 6px; }
+.mus-doc-t { margin: 0; font-size: 16px; line-height: 1.9; color: var(--fg2); }
+.mus-grid { display: block; margin: 8px 0 10px; }
+.mus-card { margin: 0 auto 104px; position: relative; width: fit-content; max-width: 900px; display: flex; flex-direction: column; gap: 16px; }
+.mus-card:last-child { margin-bottom: 20px; }
+.mus-fig { padding: 0; border: 0; background: none; cursor: zoom-in; display: block; line-height: 0; max-width: 100%; }
+.mus-fig:focus-visible { outline: 2px solid #9A2B23; outline-offset: 3px; }
+.mus-card img { width: auto; height: auto; max-width: 100%; display: block; margin: 0 auto; border: 1px solid rgba(154,43,35,.14); border-radius: 2px; }
+.mus-n { font-size: 12.5px; color: #8a7358; letter-spacing: .02em; }
+.mus-card figcaption { display: flex; flex-direction: column; gap: 10px; max-width: 100%; }
+.mus-cap { font-family: "Noto Naskh Arabic", serif; font-size: 18px; line-height: 1.9; color: var(--ink); }
+.mus-orig { display: block; font-size: 12.5px; line-height: 1.65; color: #8a7358; }
+.mus-credit { display: block; font-size: 12px; color: #a2907a; }
+.mus-shock { position: absolute; top: 8px; inset-inline-start: 8px; z-index: 2; background: rgba(142,33,24,.93); color: #FBF1DF; font-size: 11.5px; padding: 3px 9px; border-radius: 3px; letter-spacing: .02em; }
+.mus-slot { width: 100%; min-width: 300px; aspect-ratio: 4/3; display: grid; place-items: center; align-content: center; gap: 6px; border: 2px dashed rgba(154,43,35,.26); background: rgba(199,154,78,.07); border-radius: 3px; }
+.mus-slot-n { font-size: 26px; font-weight: 700; color: #B08347; line-height: 1; }
+.mus-slot-l { font-size: 13px; color: #a2907a; }
+.mus-card-empty .mus-cap { display: none; }
+.mus-slip { max-width: 560px; margin: 26px auto 0; padding: 14px; border: 1px solid rgba(154,43,35,.18); border-radius: 6px; background: rgba(250,242,226,.75); }
+.mus-slip img { width: 100%; height: auto; display: block; border-radius: 2px; }
+.mus-slip figcaption { margin-top: 10px; font-size: 14.5px; line-height: 1.8; color: var(--fg2); text-align: center; }
+.mus-rights { margin-top: 44px; padding-top: 18px; border-top: 2px solid rgba(154,43,35,.22); }
+.mus-r { margin: 0 0 7px; font-size: 15px; line-height: 1.85; color: var(--fg2); }
+.mus-r-thanks { margin: 12px 0 0; font-size: 15px; color: #7A5312; }
+.mus-r-thanks b { color: #8E2118; }
+/* عارض الصور */
+.mus-lb { position: fixed; inset: 0; z-index: 999; background: rgba(24,17,12,.95); display: flex; flex-direction: column; }
+.mus-lb[hidden] { display: none; }
+.mus-lb-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; color: #f0e3cd; font-size: 14px; }
+.mus-lb-btn { background: none; border: 1px solid rgba(240,227,205,.45); color: #f0e3cd; font-size: 14px; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-family: inherit; }
+.mus-lb-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; gap: 8px; padding: 0 12px 18px; }
+.mus-lb-fig { margin: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.mus-lb-fig img { max-width: 100%; max-height: calc(100vh - 230px); width: auto; height: auto; object-fit: contain; display: block; }
+.mus-lb-fig figcaption { max-width: 760px; text-align: center; }
+.mus-lb-cap { display: block; font-family: "Noto Naskh Arabic", serif; font-size: 17.5px; line-height: 1.85; color: #f6ecd9; }
+.mus-lb-orig { display: block; margin-top: 8px; font-size: 12.5px; line-height: 1.6; color: #c6b299; }
+.mus-lb-nav { background: none; border: 1px solid rgba(240,227,205,.4); color: #f0e3cd; font-size: 26px; line-height: 1; height: 64px; border-radius: 4px; cursor: pointer; font-family: inherit; }
+.mus-lb-nav:hover, .mus-lb-btn:hover { border-color: #f0e3cd; }
+@media (max-width: 1100px) { .mus-card { margin-bottom: 84px; } }
+@media (max-width: 700px) {
+  .mus-title { font-size: 31px; }
+  .mus-intro { font-size: 17.5px; line-height: 1.95; }
+  .mus-nav { gap: 14px; padding: 10px 6px; font-size: 14px; }
+  .mus-nav a { font-size: 14px; }
+  .mus-h { font-size: 22px; }
+  .mus-card { margin-bottom: 76px; width: 100%; }
+  .mus-fig { width: 100%; }
+  .mus-card img { width: 100%; }
+  .mus-cap { font-size: 17px; }
+  .mus-slot { min-width: 0; }
+  .mus-lb-body { grid-template-columns: 1fr; grid-template-rows: 1fr auto; padding: 0 8px 10px; }
+  .mus-lb-fig img { max-height: 62vh; }
+  .mus-lb-nav { position: static; height: 48px; width: 100%; }
+  .mus-lb-prev { order: 2; } .mus-lb-next { order: 3; }
+}
+
+/* ===== مقال مصور: بورسعيد تحت النار (ثيم داكن) ===== */
+.mud { background: #14110e; color: #E8DFD2; margin: 0 calc(50% - 50vw); padding: 0 0 10px; }
+.mud > * { max-width: 1000px; margin-inline: auto; padding-inline: 20px; }
+.mud-hero { padding-top: 64px; padding-bottom: 8px; text-align: center; }
+.mud-kicker { font-size: 12.5px; letter-spacing: .14em; color: #A98C5C; margin: 0 0 18px; }
+.mud-title { font-family: "Aref Ruqaa", "Noto Naskh Arabic", serif; font-size: 58px; line-height: 1.18; font-weight: 400; color: #F6EDDD; margin: 0 0 24px; }
+.mud-lead { font-family: "Noto Naskh Arabic", serif; font-size: 19px; line-height: 2; color: #D9CDBB; max-width: 720px; margin: 0 auto; }
+.mud-lead p { margin: 0 0 10px; }
+.mud-warn { font-size: 14px; color: #A08F79; margin: 26px auto 0; max-width: 620px; }
+.mud-nav { display: flex; gap: 26px; justify-content: center; flex-wrap: wrap; padding: 26px 20px 0; }
+.mud-nav a { color: #B9975E; text-decoration: none; font-size: 14.5px; border-bottom: 1px solid transparent; padding-bottom: 3px; }
+.mud-nav a:hover, .mud-nav a:focus-visible { color: #F0E2C9; border-bottom-color: #B9975E; }
+.mud-counter { position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 60; background: rgba(20,17,14,.86); border: 1px solid rgba(185,151,94,.4); color: #D9C9A8; font-size: 12.5px; padding: 5px 11px; border-radius: 20px; font-variant-numeric: tabular-nums; }
+.mud-sec { padding-top: 76px; }
+.mud-sec-h { border-top: 1px solid rgba(185,151,94,.25); padding-top: 26px; margin-bottom: 46px; text-align: center; }
+.mud-sec-h h2 { font-family: "Aref Ruqaa", "Noto Naskh Arabic", serif; font-size: 34px; font-weight: 400; color: #F2E6D2; margin: 0 0 8px; }
+.mud-sec-h p { margin: 0; font-size: 15px; color: #A08F79; }
+.mud-card { margin: 0 auto 112px; width: 100%; opacity: 0; transform: translateY(10px); transition: opacity 1.1s ease, transform 1.1s ease; }
+.mud-card.in, .mud-cmp.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .mud-card, .mud-cmp { opacity: 1; transform: none; transition: none; } }
+.mud-media { position: relative; }
+.mud-fig { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; line-height: 0; }
+.mud-fig img { display: block; width: 100%; height: auto; border-radius: 1px; }
+.mud-shock { position: absolute; top: 10px; inset-inline-start: 10px; z-index: 2; background: rgba(142,33,24,.92); color: #FBF1DF; font-size: 11.5px; padding: 3px 9px; border-radius: 3px; }
+.mud-card figcaption { padding-top: 18px; }
+.mud-cap { font-family: "Noto Naskh Arabic", serif; font-size: 19px; line-height: 1.95; color: #F0E5D3; margin: 0 0 8px; }
+.mud-orig { font-size: 12.5px; line-height: 1.7; color: #8C7C66; margin: 0 0 8px; }
+.mud-credit { font-size: 12px; color: #75695A; margin: 0; }
+.mud-plate { display: block; font-size: 11.5px; color: #6B6055; margin-top: 6px; }
+.mud-slot { aspect-ratio: 4/3; display: grid; place-items: center; border: 2px dashed rgba(185,151,94,.28); color: #A08F79; font-size: 13.5px; }
+.mud-cmp { margin: 0 auto 64px; width: 100%; opacity: 0; transform: translateY(10px); transition: opacity 1.1s ease, transform 1.1s ease; }
+.mud-cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.mud-cmp-half { display: flex; flex-direction: column; gap: 8px; }
+.mud-cmp-tag { font-size: 12.5px; letter-spacing: .1em; color: #B9975E; text-align: center; }
+.mud-cmp-half img { display: block; width: 100%; height: auto; }
+.mud-slip { max-width: 620px; margin: 40px auto 0; padding: 0; }
+.mud-slip img { width: 100%; height: auto; display: block; border-radius: 2px; }
+.mud-slip figcaption { margin-top: 12px; font-size: 14.5px; line-height: 1.85; color: #B5A491; text-align: center; }
+.mud-rights { border-top: 1px solid rgba(185,151,94,.28); margin-top: 56px; padding-top: 22px; }
+.mud-rights p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.9; color: #C3B4A0; }
+.mud-thanks { color: #B9975E; }
+.mud-thanks b { color: #E6C98F; }
+.mud-src { margin: 22px 0 0; font-size: 13.5px; }
+.mud-src a { color: #A98C5C; }
+.mud-end { padding-bottom: 120px; }
+.mud-slip { margin-bottom: 30px; }
+/* عارض الصور */
+.mud-lb { position: fixed; inset: 0; z-index: 999; background: rgba(10,8,7,.97); display: flex; flex-direction: column; }
+.mud-lb[hidden] { display: none; }
+.mud-lb-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; color: #D9CDBB; font-size: 13.5px; }
+.mud-lb-btn, .mud-lb-nav { background: none; border: 1px solid rgba(217,205,187,.4); color: #E8DFD2; border-radius: 4px; cursor: pointer; font-family: inherit; }
+.mud-lb-btn { padding: 6px 14px; font-size: 13.5px; }
+.mud-lb-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; gap: 8px; padding: 0 12px 18px; }
+.mud-lb-nav { height: 60px; font-size: 24px; line-height: 1; }
+.mud-lb-fig { margin: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.mud-lb-fig img { max-width: 100%; max-height: calc(100vh - 220px); width: auto; height: auto; display: block; }
+.mud-lb-fig figcaption { max-width: 720px; text-align: center; }
+.mud-lb-cap { display: block; font-family: "Noto Naskh Arabic", serif; font-size: 17.5px; line-height: 1.85; color: #F2E6D2; }
+.mud-lb-orig { display: block; margin-top: 8px; font-size: 12.5px; color: #9A8B77; }
+@media (max-width: 700px) {
+  .mud-title { font-size: 36px; }
+  .mud-lead { font-size: 17px; }
+  .mud-sec-h h2 { font-size: 25px; }
+  .mud-card, .mud-cmp { margin-bottom: 84px; }
+  .mud-card .mud-media { margin-inline: calc(50% - 50vw); width: 100vw; }
+  .mud-cmp-grid { grid-template-columns: 1fr; gap: 30px; }
+  .mud-cmp-half img { margin-inline: calc(50% - 50vw); width: 100vw; }
+  .mud-cap { font-size: 17.5px; }
+  .mud-lb-body { grid-template-columns: 1fr; grid-template-rows: 1fr auto; padding: 0 8px 10px; }
+  .mud-lb-fig img { max-height: 60vh; }
+  .mud-lb-nav { height: 46px; width: 100%; }
+  .mud-lb-prev { order: 2; } .mud-lb-next { order: 3; }
+  .mud-counter { bottom: 70px; }
+}
