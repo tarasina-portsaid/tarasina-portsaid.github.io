@@ -1766,3 +1766,20 @@ body:has(.h56) .h56 { padding-top: 6px; }
 .mud-film-link a { color: #B9975E; }
 .mud-film-note { margin: 14px 0 0; font-size: 14.5px; line-height: 1.9; color: #A08F79; }
 @media (max-width: 700px) { .mud-filmbox { max-width: 100%; } .mud-film { border-inline: 0; } }
+.mud-quote { margin: 0 0 34px; padding: 20px 24px; border-inline-start: 3px solid #B9975E; background: rgba(185,151,94,.06); }
+.mud-quote-h { margin: 0 0 12px; font-size: 14px; letter-spacing: .06em; color: #B9975E; }
+.mud-quote p { margin: 0 0 12px; font-family: "Noto Naskh Arabic", serif; font-size: 18px; line-height: 2; color: #E8DFD2; }
+.mud-quote-s { font-size: 13px !important; color: #8C7C66 !important; font-family: inherit !important; }
+.mud-testim { max-width: 760px; margin: 0 auto; }
+.mud-testim p { font-family: "Noto Naskh Arabic", serif; font-size: 18.5px; line-height: 2.05; color: #EDE3D3; margin: 0 0 18px; }
+.mud-testim-note { font-size: 15px !important; color: #A08F79 !important; }
+.mud-details { max-width: 760px; margin: 26px auto 0; border: 1px solid rgba(185,151,94,.28); border-radius: 4px; }
+.mud-details summary { cursor: pointer; padding: 12px 16px; font-size: 15px; color: #B9975E; }
+.mud-details-body { padding: 4px 18px 18px; border-top: 1px solid rgba(185,151,94,.2); }
+.mud-details-body p { font-size: 14px; line-height: 1.75; color: #B5A491; margin: 0 0 12px; }
+.mud-orig-h { color: #D9C9A8 !important; font-weight: 700; margin-top: 14px !important; }
+.mud-kaza { color: #8C7C66; }
+.mud-p2 { max-width: 900px; margin: 34px auto 0; padding: 0; }
+.mud-p2 img { width: 100%; height: auto; display: block; border: 1px solid rgba(185,151,94,.24); }
+.mud-p2 figcaption { margin-top: 10px; font-size: 13.5px; color: #A08F79; text-align: center; }
+.mud-pub { max-width: 760px; margin: 26px auto 0; font-size: 14.5px; color: #B9975E; text-align: center; }
