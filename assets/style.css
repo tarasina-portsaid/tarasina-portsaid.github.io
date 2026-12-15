@@ -168,6 +168,7 @@ p { margin: 0 0 14px; }
 .item { padding-top: 18px; }
 .back { font-size:17px; }
 .item-title { font-size:32px; line-height: 1.25; margin: 8px 0; color: var(--heading); }
+.item-title .ar-name { display:block; font-size:.52em; font-weight:400; line-height:1.5; color:#7A5312; margin-top:4px; }
 .item-summary { font-size:18px; line-height: 1.8; margin: 0 0 10px; color: var(--fg2); font-weight: 500; }
 .figure { margin: 18px 0; }
 .figure-img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--hairline); }
