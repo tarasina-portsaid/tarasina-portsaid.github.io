@@ -1392,3 +1392,28 @@ button { font-size: 18px; }
 .h-flag{font-size:.78rem;color:#8c1d18}
 .h-needs{margin:12px 0 40px;padding-inline-start:22px;line-height:2}
 @media(max-width:520px){.heroes-page .h-grid{grid-template-columns:1fr;gap:16px}}
+
+/* عارض صور بطولات شعب بورسعيد */
+.h-card{position:relative}
+.hbx-open{position:absolute;top:8px;inset-inline-start:8px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(20,14,10,.55);color:#fff;font-size:16px;line-height:1;cursor:pointer;z-index:2}
+.hbx-open:hover{background:rgba(20,14,10,.8)}
+.hbx .hbx-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;max-height:100%;overflow:auto}
+.hbx img{cursor:zoom-out}
+.hbx-cap{display:flex;flex-direction:column;gap:4px;max-width:70ch;text-align:center;color:#f7efdc;font-size:15px;line-height:1.7;padding:0 10px 12px}
+.hbx-t{font-weight:700;font-size:16px}
+.hbx-e{opacity:.92}
+.hbx-s{opacity:.75;font-size:13px}
+.hbx-n{opacity:.6;font-size:12px;margin-top:2px}
+.hbx-nav{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.4);color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:9002}
+.hbx-nav:hover{background:rgba(255,255,255,.18)}
+.hbx-prev{right:10px}
+.hbx-next{left:10px}
+@media(max-width:520px){
+  .hbx .hbx-fig{gap:8px}
+  .hbx img{max-height:calc(100vh - 210px)}
+  .hbx-cap{font-size:14px}
+  .hbx-nav{width:40px;height:40px;font-size:22px}
+  .hbx-prev{right:6px}.hbx-next{left:6px}
+}
+.hbx-n{direction:ltr;unicode-bidi:isolate}
+@media(max-width:520px){.hbx img{max-height:calc(100vh - 190px)}}

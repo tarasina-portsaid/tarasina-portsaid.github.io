@@ -847,3 +847,91 @@
   if (p !== '' && p.indexOf('/radio') !== 0 ? true : p !== '') { document.body.classList.add('inner'); }
   if (p === '') { document.body.classList.remove('inner'); }
 })();
+
+/* ===== عارض صور قسم بطولات شعب بورسعيد: تكبير + تعليق + تنقّل ===== */
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.h-grid .h-card'));
+  if (!cards.length) return;
+  var data = cards.map(function (c) {
+    var im = c.querySelector('img');
+    return {
+      src: im ? (im.getAttribute('src') || '') : '',
+      alt: im ? (im.getAttribute('alt') || '') : '',
+      cap: (c.querySelector('.h-cap') || {}).textContent || '',
+      eg: (c.querySelector('.h-eg') || {}).textContent || '',
+      srcLine: (c.querySelector('.h-src') || {}).textContent || ''
+    };
+  });
+  var ov = document.createElement('div');
+  ov.className = 'lbx hbx'; ov.hidden = true;
+  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+  ov.setAttribute('aria-label', 'عرض الصورة بالحجم الكبير');
+  ov.innerHTML = '<button class="lbx-x" type="button" aria-label="إغلاق">×</button>'
+    + '<button class="hbx-nav hbx-prev" type="button" aria-label="الصورة السابقة">‹</button>'
+    + '<button class="hbx-nav hbx-next" type="button" aria-label="الصورة اللي بعدها">›</button>'
+    + '<figure class="hbx-fig"><img alt="" decoding="async">'
+    + '<figcaption class="hbx-cap"><span class="hbx-t"></span><span class="hbx-e"></span><span class="hbx-s"></span>'
+    + '<span class="hbx-n"></span></figcaption></figure>';
+  document.body.appendChild(ov);
+  var big = ov.querySelector('img'), x = ov.querySelector('.lbx-x');
+  var t = ov.querySelector('.hbx-t'), e = ov.querySelector('.hbx-e');
+  var s = ov.querySelector('.hbx-s'), n = ov.querySelector('.hbx-n');
+  var cur = 0, last = null;
+
+  function render() {
+    var d = data[cur];
+    big.src = d.src; big.alt = d.alt;
+    t.textContent = d.cap; e.textContent = d.eg; s.textContent = d.srcLine;
+    n.textContent = (cur + 1) + ' / ' + data.length;
+  }
+  function open(i) {
+    cur = i; render(); ov.hidden = false;
+    document.documentElement.classList.add('lbx-open');
+    last = document.activeElement;
+    try { x.focus(); } catch (err) {}
+  }
+  function close() {
+    ov.hidden = true;
+    document.documentElement.classList.remove('lbx-open');
+    big.removeAttribute('src');
+    if (last && last.focus) { try { last.focus(); } catch (err) {} }
+  }
+  function step(k) {
+    cur = (cur + k + data.length) % data.length;
+    render();
+  }
+  cards.forEach(function (c, i) {
+    var im = c.querySelector('img');
+    if (!im) return;
+    im.classList.add('zoomable');
+    im.style.cursor = 'zoom-in';
+    im.addEventListener('click', function (ev) { ev.preventDefault(); open(i); });
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'hbx-open';
+    btn.setAttribute('aria-label', 'كبّر الصورة');
+    btn.textContent = '⤢';
+    btn.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); open(i); });
+    c.appendChild(btn);
+  });
+  ov.querySelector('.hbx-prev').addEventListener('click', function (ev) { ev.stopPropagation(); step(-1); });
+  ov.querySelector('.hbx-next').addEventListener('click', function (ev) { ev.stopPropagation(); step(1); });
+  big.addEventListener('click', close);
+  ov.addEventListener('click', function (ev) { if (ev.target === ov || ev.target === x) close(); });
+  document.addEventListener('keydown', function (ev) {
+    if (ov.hidden) return;
+    if (ev.key === 'Escape') close();
+    else if (ev.key === 'ArrowLeft') step(1);
+    else if (ev.key === 'ArrowRight') step(-1);
+  });
+  var sx = 0, sy = 0, swiping = false;
+  ov.addEventListener('touchstart', function (ev) {
+    if (ev.touches.length !== 1) return;
+    sx = ev.touches[0].clientX; sy = ev.touches[0].clientY; swiping = true;
+  }, { passive: true });
+  ov.addEventListener('touchend', function (ev) {
+    if (!swiping) return; swiping = false;
+    var tt = ev.changedTouches[0];
+    var dx = tt.clientX - sx, dy = tt.clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { step(dx < 0 ? 1 : -1); }
+  }, { passive: true });
+})();
