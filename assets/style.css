@@ -1759,3 +1759,10 @@ body:has(.h56) .h56 { padding-top: 6px; }
 .mud-cover img { width: 100%; height: auto; display: block; border: 1px solid rgba(185,151,94,.28); }
 .mud-cover figcaption { margin-top: 10px; font-size: 13.5px; color: #A08F79; text-align: center; }
 @media (max-width: 700px) { .mud-cover { max-width: 100%; } }
+.mud-filmbox { max-width: 760px; margin: 0 auto; }
+.mud-film { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid rgba(185,151,94,.28); }
+.mud-film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.mud-film-link { margin: 14px 0 0; font-size: 14.5px; }
+.mud-film-link a { color: #B9975E; }
+.mud-film-note { margin: 14px 0 0; font-size: 14.5px; line-height: 1.9; color: #A08F79; }
+@media (max-width: 700px) { .mud-filmbox { max-width: 100%; } .mud-film { border-inline: 0; } }
