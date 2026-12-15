@@ -859,7 +859,7 @@
       alt: im ? (im.getAttribute('alt') || '') : '',
       cap: (c.querySelector('.h-cap') || {}).textContent || '',
       eg: (c.querySelector('.h-eg') || {}).textContent || '',
-      srcLine: (c.querySelector('.h-src') || {}).textContent || ''
+      srcLine: ''
     };
   });
   var ov = document.createElement('div');
@@ -870,18 +870,18 @@
     + '<button class="hbx-nav hbx-prev" type="button" aria-label="الصورة السابقة">‹</button>'
     + '<button class="hbx-nav hbx-next" type="button" aria-label="الصورة اللي بعدها">›</button>'
     + '<figure class="hbx-fig"><img alt="" decoding="async">'
-    + '<figcaption class="hbx-cap"><span class="hbx-t"></span><span class="hbx-e"></span><span class="hbx-s"></span>'
+    + '<figcaption class="hbx-cap"><span class="hbx-t"></span><span class="hbx-e"></span>'
     + '<span class="hbx-n"></span></figcaption></figure>';
   document.body.appendChild(ov);
   var big = ov.querySelector('img'), x = ov.querySelector('.lbx-x');
   var t = ov.querySelector('.hbx-t'), e = ov.querySelector('.hbx-e');
-  var s = ov.querySelector('.hbx-s'), n = ov.querySelector('.hbx-n');
+  var n = ov.querySelector('.hbx-n');
   var cur = 0, last = null;
 
   function render() {
     var d = data[cur];
     big.src = d.src; big.alt = d.alt;
-    t.textContent = d.cap; e.textContent = d.eg; s.textContent = d.srcLine;
+    t.textContent = d.cap; e.textContent = d.eg;
     n.textContent = (cur + 1) + ' / ' + data.length;
   }
   function open(i) {
