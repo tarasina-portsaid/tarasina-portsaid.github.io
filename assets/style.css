@@ -1441,3 +1441,46 @@ button { font-size: 18px; }
   .cb-item p { font-size: 1rem; line-height: 1.9; }
   .cb-h { font-size: 1rem; }
 }
+
+/* ===== صفحة أبطال ٥٦ (مراجعة) ===== */
+.h56 { max-width: 860px; margin: 0 auto; }
+.h56-kicker { font-size: .9rem; color: #7A5312; letter-spacing: .02em; margin: 0 0 6px; }
+.h56-title { font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.3; margin: 0 0 16px; color: var(--ink-head, #1A0F08); }
+.h56 p { line-height: 1.95; }
+.h56-h3 { font-size: 1.12rem; margin: 20px 0 8px; color: var(--ink-head, #1A0F08); }
+.h56-fig { margin: 18px 0; }
+.h56-fig img { display: block; width: 100%; height: auto; max-width: 100%; object-fit: contain;
+  border-radius: 10px; background: #f4f1ec; }
+.h56-fig figcaption { font-size: .88rem; line-height: 1.7; color: var(--ink-2, #4A3626); margin-top: 6px; }
+.h56-quote { margin: 14px 0; padding: 12px 16px; border-inline-start: 4px solid rgba(199,154,78,.85);
+  background: rgba(246,236,220,.6); border-radius: 10px; line-height: 1.9; }
+.h56-ul { margin: 10px 0; padding-inline-start: 20px; }
+.h56-ul li { margin: 0 0 8px; line-height: 1.9; }
+.h56-media { margin: 18px 0; padding: 14px 16px; border: 1px solid var(--hair, rgba(154,43,35,.18));
+  border-radius: 12px; background: var(--card, #fff); }
+.h56-mh { margin: 0 0 8px; font-size: 1.02rem; color: var(--ink-head, #1A0F08); }
+.h56-links { margin: 0; padding-inline-start: 18px; }
+.h56-links li { margin: 0 0 8px; line-height: 1.8; }
+.h56-video-slot { margin: 18px 0; padding: 18px 16px; border: 2px dashed #C79A4E; border-radius: 12px;
+  background: rgba(243,227,201,.55); text-align: center; }
+.h56-slot-lbl { margin: 0 0 6px; font-weight: 700; color: #7A5312; }
+.h56-slot-note { margin: 0; font-size: .9rem; color: #6B5334; }
+.h56-tl-wrap { margin: 14px 0; overflow-x: auto; }
+.h56-tl { width: 100%; border-collapse: collapse; font-size: .96rem; }
+.h56-tl th, .h56-tl td { text-align: start; padding: 9px 10px; border-bottom: 1px solid rgba(154,43,35,.14); vertical-align: top; line-height: 1.8; }
+.h56-tl th { background: rgba(246,236,220,.7); font-weight: 700; }
+.h56-tl tr:last-child td { border-bottom: 0; }
+@media (max-width: 640px) {
+  .h56-tl-wrap { overflow: visible; }
+  .h56-tl thead { display: none; }
+  .h56-tl, .h56-tl tbody, .h56-tl tr, .h56-tl td { display: block; width: 100%; }
+  .h56-tl tr { border: 1px solid rgba(154,43,35,.16); border-radius: 10px; margin: 0 0 10px; padding: 8px 10px; background: #fff; }
+  .h56-tl td { border: 0; padding: 2px 0; }
+  .h56-tl td:first-child { font-weight: 700; color: #7A5312; }
+}
+
+/* صفحة أبطال ٥٦: تبدأ بالعنوان مباشرة */
+body:has(.h56) header.wrap > .cover,
+body:has(.h56) header.wrap > .cover-rule,
+body:has(.h56) header.wrap > .site-intro { display: none; }
+body:has(.h56) .h56 { padding-top: 6px; }
