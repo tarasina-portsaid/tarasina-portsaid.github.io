@@ -1755,3 +1755,7 @@ body:has(.h56) .h56 { padding-top: 6px; }
   .mud-lb-prev { order: 2; } .mud-lb-next { order: 3; }
   .mud-counter { bottom: 70px; }
 }
+.mud-cover { max-width: 520px; margin: 34px auto 0; padding: 0; }
+.mud-cover img { width: 100%; height: auto; display: block; border: 1px solid rgba(185,151,94,.28); }
+.mud-cover figcaption { margin-top: 10px; font-size: 13.5px; color: #A08F79; text-align: center; }
+@media (max-width: 700px) { .mud-cover { max-width: 100%; } }
