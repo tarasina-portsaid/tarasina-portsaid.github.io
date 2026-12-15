@@ -1,0 +1,849 @@
+/* تراسينه — سكربت النسخة الثابتة: الثيمات، حجم الخط، الفلاتر، والاستمارة. */
+(function () {
+    var THEMES = ['cover', 'blue', 'brand', 'calm'];
+    var ZOOMS = { md: 1, lg: 1.08, xl: 1.16 };
+
+    function store(key, value) {
+        try {
+            if (value === undefined) return localStorage.getItem(key);
+            localStorage.setItem(key, value);
+        } catch (e) {
+            /* التخزين مقفول */
+        }
+        return null;
+    }
+
+    // الثيمات
+    var theme = store('tarasina-theme') || 'cover';
+    if (THEMES.indexOf(theme) < 0) theme = 'cover';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-btn') === theme));
+        btn.addEventListener('click', function () {
+            var next = btn.getAttribute('data-theme-btn');
+            document.documentElement.setAttribute('data-theme', next);
+            store('tarasina-theme', next);
+            document.querySelectorAll('[data-theme-btn]').forEach(function (other) {
+                other.setAttribute('aria-pressed', String(other === btn));
+            });
+        });
+    });
+
+    // حجم الخط
+    var size = store('tarasina-size') || 'md';
+    if (!ZOOMS[size]) size = 'md';
+    function applySize(value) {
+        document.documentElement.style.setProperty('--zoom', ZOOMS[value]);
+        document.querySelectorAll('[data-size-btn]').forEach(function (btn) {
+            btn.setAttribute('aria-pressed', String(btn.getAttribute('data-size-btn') === value));
+        });
+    }
+    applySize(size);
+    document.querySelectorAll('[data-size-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var next = btn.getAttribute('data-size-btn');
+            store('tarasina-size', next);
+            applySize(next);
+        });
+    });
+
+    // الفلاتر (شرائح) والبحث
+    var grid = document.querySelector('[data-grid]');
+    if (grid) {
+        var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+        var count = document.querySelector('[data-count]');
+        var textInput = document.querySelector('[data-filter="text"]');
+        var state = { text: '', area: '', kind: '', year: '', era: '' };
+        var empty = document.querySelector('[data-empty]');
+        if (!empty) {
+            empty = document.createElement('p');
+            empty.className = 'section-intro no-results';
+            empty.textContent = 'مفيش نتيجة. جرّب كلمة تانية، أو شيل فلتر من الفلاتر.';
+            grid.parentNode.insertBefore(empty, grid.nextSibling);
+        }
+        empty.hidden = true;
+        var isSearchPage = !!document.querySelector('[data-search-page]');
+
+        // تطبيع: تشكيل، همزات، تاء مربوطة، ياء، أرقام عربية، علامات ترقيم
+        var MARKS = /[\u064B-\u0652\u0670\u0640\u06D6-\u06ED\u200c\u200d]/g;
+        var ALIF = /[\u0622\u0623\u0625\u0671-\u0673]/g;
+        var DIGITS = /[\u0660-\u0669\u06F0-\u06F9]/g;
+        function norm(s) {
+            s = (s || '').toString().toLowerCase();
+            s = s.replace(MARKS, '');
+            s = s.replace(ALIF, '\u0627');
+            s = s.replace(/\u0649/g, '\u064A').replace(/\u0626/g, '\u064A');
+            s = s.replace(/\u0629/g, '\u0647').replace(/\u0624/g, '\u0648');
+            s = s.replace(DIGITS, function (d) {
+                var c = d.charCodeAt(0);
+                return String(c >= 0x06F0 ? c - 0x06F0 : c - 0x0660);
+            });
+            s = s.replace(/[^\w\u0600-\u06FF]+/g, ' ');
+            return ' ' + s.replace(/^ +| +$/g, '') + ' ';
+        }
+        cards.forEach(function (card) {
+            var t = card.querySelector('.card-title');
+            var x = card.querySelector('.card-text');
+            card.__h = norm(card.getAttribute('data-text') || card.textContent);
+            card.__t = norm(t ? t.textContent : '');
+            card.__s = norm(x ? x.textContent : '');
+        });
+
+        function apply() {
+            var terms = norm(state.text).split(' ').filter(Boolean);
+            var shown = 0;
+            var ranked = [];
+            cards.forEach(function (card, index) {
+                var ok = true;
+                var score = 0;
+                if (terms.length) {
+                    for (var i = 0; i < terms.length; i++) {
+                        if (card.__h.indexOf(terms[i]) < 0) { ok = false; break; }
+                    }
+                    if (ok) {
+                        var whole = ' ' + terms.join(' ') + ' ';
+                        if (card.__t.indexOf(whole) >= 0) score += 9;
+                        if (card.__t.indexOf(terms[0]) >= 0) score += 6;
+                        if (card.__s.indexOf(terms[0]) >= 0) score += 3;
+                    }
+                }
+                if (ok && state.area && card.getAttribute('data-area') !== state.area) ok = false;
+                if (ok && state.kind && card.getAttribute('data-kind') !== state.kind) ok = false;
+                if (ok && state.year && card.getAttribute('data-year') !== state.year) ok = false;
+                if (ok && state.era && card.getAttribute('data-era') !== state.era) ok = false;
+                card.hidden = !ok;
+                if (ok) { shown += 1; ranked.push([score, index, card]); }
+            });
+            if (terms.length && ranked.length > 1) {
+                ranked.sort(function (a, b) { return (b[0] - a[0]) || (a[1] - b[1]); });
+                var frag = document.createDocumentFragment();
+                ranked.forEach(function (row) { frag.appendChild(row[2]); });
+                grid.appendChild(frag);
+            }
+            if (count) {
+                var tpl = count.getAttribute('data-count-tpl');
+                if (tpl) {
+                    count.textContent = tpl.replace('{n}', shown).replace('{total}', cards.length);
+                } else {
+                    count.textContent = shown + ' مادة من ' + cards.length;
+                }
+            }
+            empty.hidden = shown !== 0;
+            if (isSearchPage && window.history && history.replaceState) {
+                var url = window.location.pathname + (state.text ? '?q=' + encodeURIComponent(state.text) : '');
+                try { history.replaceState(null, '', url); } catch (e) { /* مش مشكلة */ }
+            }
+        }
+
+        function setChip(group, value) {
+            state[group] = value;
+            document.querySelectorAll('[data-chip="' + group + '"]').forEach(function (b) {
+                var on = b.getAttribute('data-value') === value;
+                b.classList.toggle('on', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+        }
+
+        document.querySelectorAll('[data-chip]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                setChip(btn.getAttribute('data-chip'), btn.getAttribute('data-value'));
+                apply();
+            });
+        });
+
+        if (textInput) {
+            textInput.addEventListener('input', function () {
+                state.text = textInput.value;
+                apply();
+            });
+            textInput.addEventListener('search', function () {
+                state.text = textInput.value;
+                apply();
+            });
+        }
+
+        var clearBtn = document.querySelector('[data-clear-filters]');
+        if (clearBtn) {
+            clearBtn.addEventListener('click', function () {
+                if (textInput) { textInput.value = ''; }
+                ['text', 'area', 'kind', 'year', 'era'].forEach(function (g) { setChip(g, ''); });
+                apply();
+                if (textInput) { textInput.focus(); }
+            });
+        }
+
+        var params = new URLSearchParams(window.location.search);
+        var q0 = params.get('q');
+        if (q0 && textInput) { textInput.value = q0; state.text = q0; }
+        apply();
+    }
+
+    // أسهم الشرائط الأفقية
+    document.querySelectorAll('.harrow').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var wrap = btn.closest('.hwrap');
+            var row = wrap ? wrap.querySelector('.hrow') : null;
+            if (!row) return;
+            var dir = parseInt(btn.getAttribute('data-scroll'), 10) || 1;
+            var step = Math.max(220, Math.round(row.clientWidth * 0.8));
+            row.scrollBy({ left: dir * step, behavior: 'smooth' });
+        });
+    });
+
+    // تايملاين الحقب: الضغط يفتح التفاصيل في نفس الصفحة، واللينك شغال لو الجافاسكريبت مقفول
+    var tl = document.querySelector('[data-timeline]');
+    if (tl) {
+        var panels = document.querySelectorAll('[data-era-panel]');
+        var nodes = tl.querySelectorAll('[data-era-node]');
+        function showEra(id) {
+            panels.forEach(function (p) { p.hidden = false; });
+            nodes.forEach(function (n) {
+                var on = n.getAttribute('data-era-node') === id;
+                n.classList.toggle('on', on);
+                n.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+        }
+        nodes.forEach(function (n) {
+            n.addEventListener('click', function (ev) {
+                ev.preventDefault();
+                showEra(n.getAttribute('data-era-node'));
+                var panel = document.querySelector('[data-era-panel="' + n.getAttribute('data-era-node') + '"]');
+                if (panel && panel.scrollIntoView) { panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+            });
+        });
+        var first = nodes[0];
+        if (first) { showEra(first.getAttribute('data-era-node')); }
+    }
+
+    // أسهم شريط الحقب
+    var tlTrack = document.querySelector('[data-tl-track]');
+    if (tlTrack) {
+        var tlArrows = Array.prototype.slice.call(document.querySelectorAll('[data-tl-scroll]'));
+        var tlRtl = (getComputedStyle(tlTrack).direction || 'rtl') === 'rtl';
+        var tlWrap = tlTrack.closest('.tl-wrap');
+        function tlUpdate() {
+            var max = tlTrack.scrollWidth - tlTrack.clientWidth;
+            var pos = Math.abs(tlTrack.scrollLeft);
+            if (tlWrap) {
+                tlWrap.classList.toggle('more-end', pos < max - 4);
+                tlWrap.classList.toggle('more-start', pos > 4);
+            }
+            tlArrows.forEach(function (b) {
+                var dir = parseInt(b.getAttribute('data-tl-scroll'), 10) || 1;
+                var off = (max < 4) || (dir > 0 ? pos >= max - 2 : pos <= 2);
+                b.disabled = off;
+                b.setAttribute('aria-disabled', off ? 'true' : 'false');
+            });
+        }
+        tlArrows.forEach(function (b) {
+            b.addEventListener('click', function () {
+                var dir = parseInt(b.getAttribute('data-tl-scroll'), 10) || 1;
+                var step = Math.max(200, Math.round(tlTrack.clientWidth * 0.75));
+                tlTrack.scrollBy({ left: (tlRtl ? -1 : 1) * dir * step, behavior: 'smooth' });
+            });
+        });
+        tlTrack.addEventListener('scroll', tlUpdate, { passive: true });
+        window.addEventListener('resize', tlUpdate);
+        tlUpdate();
+        window.setTimeout(tlUpdate, 400);
+    }
+
+    // الاستمارة
+    var form = document.querySelector('[data-submit-form]');
+    if (form) {
+        var name = form.querySelector('[data-name]');
+        var area = form.querySelector('[data-area]');
+        var track = form.querySelector('[data-track]');
+        var story = form.querySelector('[data-story]');
+        var copy = form.querySelector('[data-copy]');
+        var consent = form.querySelector('[data-consent]');
+        var fb = form.querySelector('[data-fb]');
+        var FB = 'https://www.facebook.com/share/18ZYJCBV1z/';
+        var CONSENT = 'أوافق على نشر المادة دي لمشروع ذاكرة بورسعيد الحية (مبادرة توثيق تراث بورسعيد).';
+
+        var d = new Date();
+        var ref = 'TRS-' + String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + String(Math.floor(1000 + Math.random() * 9000));
+
+        function message() {
+            return [
+                'حكايتي لتراسينه - توثيق تراث بورسعيد',
+                'رقم مرجعي: ' + ref,
+                name.value.trim() ? 'الاسم: ' + name.value.trim() : 'الاسم: بدون اسم',
+                area.value.trim() ? 'الحي: ' + area.value.trim() : '',
+                'نوع التوثيق: ' + track.value,
+                story.value.trim() ? 'الحكاية: ' + story.value.trim() : '',
+                'هبعت الصور أو التسجيل بعد الرسالة دي.',
+                (consent && consent.checked) ? CONSENT : ''
+            ].filter(Boolean).join('\n');
+        }
+
+        function subject() {
+            return 'حكايتي لتراسينه — ' + (name.value.trim() || 'بدون اسم') + ' — ' + ref;
+        }
+
+        function refresh() {
+            var ok = !consent || consent.checked;
+            if (fb) {
+                if (ok) {
+                    fb.setAttribute('href', FB);
+                    fb.removeAttribute('aria-disabled');
+                    fb.classList.remove('is-disabled');
+                } else {
+                    fb.removeAttribute('href');
+                    fb.setAttribute('aria-disabled', 'true');
+                    fb.classList.add('is-disabled');
+                }
+            }
+            if (copy) {
+                copy.disabled = !ok;
+            }
+        }
+        // حفظ المسودة: النص ما يضيعش لو الصفحة اتعملها تحديث أو المستخدم رجع
+        var DRAFT = 'tarasina-draft';
+        var SENT = 'tarasina-draft-sent';
+        function saveDraft() {
+            try {
+                localStorage.setItem(DRAFT, JSON.stringify({
+                    name: name.value, area: area.value, track: track.value,
+                    story: story.value, consent: !!(consent && consent.checked),
+                    at: Date.now()
+                }));
+            } catch (e) { /* التخزين مقفول */ }
+        }
+        function clearDraft(key) {
+            try { localStorage.removeItem(key || DRAFT); } catch (e) { /* مش مشكلة */ }
+        }
+        function note(text, actionLabel, action) {
+            var box = document.createElement('div');
+            box.className = 'draft-note';
+            var span = document.createElement('span');
+            span.textContent = text;
+            box.appendChild(span);
+            if (actionLabel) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = actionLabel;
+                btn.addEventListener('click', action);
+                box.appendChild(btn);
+            }
+            form.parentNode.insertBefore(box, form);
+            return box;
+        }
+        function restoreDraft() {
+            var raw = null;
+            try { raw = localStorage.getItem(DRAFT); } catch (e) { return; }
+            if (!raw) { offerSent(); return; }
+            var d0 = null;
+            try { d0 = JSON.parse(raw); } catch (e) { return; }
+            if (!d0) { return; }
+            if (typeof d0.name === 'string') { name.value = d0.name; }
+            if (typeof d0.area === 'string') { area.value = d0.area; }
+            if (typeof d0.story === 'string') { story.value = d0.story; }
+            if (typeof d0.track === 'string' && d0.track) { track.value = d0.track; }
+            if (consent && d0.consent) { consent.checked = true; }
+            var hasText = (name.value.trim() || area.value.trim() || story.value.trim());
+            if (hasText) {
+                var box = note('رجّعنا اللي كتبته آخر مرة.', 'امسحه وابدأ من جديد', function () {
+                    clearDraft();
+                    name.value = ''; area.value = ''; story.value = '';
+                    if (consent) { consent.checked = false; }
+                    box.parentNode.removeChild(box);
+                    refresh();
+                });
+            }
+            offerSent();
+        }
+        function offerSent() {
+            var raw = null;
+            try { raw = localStorage.getItem(SENT); } catch (e) { return; }
+            if (!raw) { return; }
+            var d0 = null;
+            try { d0 = JSON.parse(raw); } catch (e) { return; }
+            if (!d0 || !d0.story) { return; }
+            if (d0.at && (Date.now() - d0.at) > 7 * 24 * 60 * 60 * 1000) { clearDraft(SENT); return; }
+            if (name.value.trim() || story.value.trim()) { return; }
+            note('فيه مسودة بعتها آخر مرة وممكن ترجّعها.', 'استرجع آخر مسودة', function () {
+                if (typeof d0.name === 'string') { name.value = d0.name; }
+                if (typeof d0.area === 'string') { area.value = d0.area; }
+                if (typeof d0.story === 'string') { story.value = d0.story; }
+                if (typeof d0.track === 'string' && d0.track) { track.value = d0.track; }
+                saveDraft();
+                refresh();
+                window.scrollTo({ top: form.offsetTop - 40, behavior: 'smooth' });
+            });
+        }
+
+        [name, area, track, story].forEach(function (el) {
+            el.addEventListener('input', function () { refresh(); saveDraft(); });
+            el.addEventListener('change', function () { refresh(); saveDraft(); });
+        });
+        if (consent) {
+            consent.addEventListener('change', function () { refresh(); saveDraft(); });
+        }
+        if (mail) {
+            mail.addEventListener('click', function () {
+                if (mail.getAttribute('aria-disabled') === 'true') { return; }
+                try { localStorage.setItem(SENT, localStorage.getItem(DRAFT) || ''); } catch (e) { /* مش مشكلة */ }
+                clearDraft();
+            });
+        }
+        restoreDraft();
+        refresh();
+
+        if (copy) {
+            copy.addEventListener('click', function () {
+                if (copy.disabled) { return; }
+                var text = message();
+                var done = function () {
+                    copy.textContent = 'اتنسخت';
+                    setTimeout(function () { copy.textContent = 'انسخ الرسالة'; }, 1800);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(done, function () {});
+                } else {
+                    var ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); done(); } catch (e) { /* مفيش */ }
+                    document.body.removeChild(ta);
+                }
+            });
+        }
+    }
+})();
+
+/* معرض الصور: تكبير الصورة عند الضغط، وإغلاق بالضغط أو Esc */
+(function () {
+  var figures = document.querySelectorAll('.figure-img');
+  if (!figures.length) { return; }
+  var box = document.createElement('div');
+  box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'عرض الصورة بحجم أكبر');
+  box.innerHTML = '<button class="lightbox-close" type="button" aria-label="اقفل">×</button><img alt=""><p class="lightbox-cap"></p>';
+  document.body.appendChild(box);
+  var img = box.querySelector('img');
+  var cap = box.querySelector('.lightbox-cap');
+  var closeBtn = box.querySelector('.lightbox-close');
+  var lastFocus = null;
+
+  function open(src, alt, caption) {
+    lastFocus = document.activeElement;
+    img.src = src;
+    img.alt = alt || '';
+    cap.textContent = caption || '';
+    box.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+  function close() {
+    box.classList.remove('is-open');
+    document.body.style.overflow = '';
+    img.removeAttribute('src');
+    if (lastFocus) { lastFocus.focus(); }
+  }
+  figures.forEach(function (el) {
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', 'كبّر الصورة');
+    var fig = el.closest('figure');
+    var capEl = fig ? fig.querySelector('.figure-cap') : null;
+    var caption = capEl ? capEl.textContent.trim() : '';
+    el.addEventListener('click', function () { open(el.currentSrc || el.src, el.alt, caption); });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el.currentSrc || el.src, el.alt, caption); }
+    });
+  });
+  box.addEventListener('click', function (e) { if (e.target === box || e.target === closeBtn || e.target === img) { close(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('is-open')) { close(); } });
+})();
+
+/* فهرس سريع جوه صفحات المواد */
+(function () {
+  var folds = document.querySelectorAll('article.item details.fold');
+  if (folds.length < 2) { return; }
+  var target = document.querySelector('article.item .body-text');
+  if (!target) { return; }
+  var nav = document.createElement('nav');
+  nav.className = 'jump';
+  nav.setAttribute('aria-label', 'أجزاء الصفحة');
+  var html = '<span class="jump-label">في الصفحة:</span>';
+  folds.forEach(function (f, i) {
+    if (!f.id) { f.id = 'part-' + (i + 1); }
+    var t = f.querySelector('summary span');
+    var name = t ? t.textContent : ('جزء ' + (i + 1));
+    html += '<a href="#' + f.id + '">' + name + '</a>';
+  });
+  nav.innerHTML = html;
+  target.parentNode.insertBefore(nav, target);
+  nav.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) { return; }
+    var el = document.querySelector(a.getAttribute('href'));
+    if (el) { el.open = true; }
+  });
+})();
+
+/* ---- مشغل راديو السمسمية: موجات محسوبة من الملف + تحكم كامل ---- */
+(function () {
+  var boxes = document.querySelectorAll('.trp');
+  if (!boxes.length) return;
+  function arNum(s) { return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function fmt(t) { if (!isFinite(t) || t < 0) t = 0; var m = Math.floor(t / 60), s = Math.floor(t % 60); return m + ':' + (s < 10 ? '0' + s : s); }
+  Array.prototype.forEach.call(boxes, function (box) {
+    var src = box.getAttribute('data-src');
+    if (!src) return;
+    var audio = new Audio();
+    box._trAudio = audio;
+    audio.preload = 'auto';
+    audio.src = src;
+    try { audio.load(); } catch (e) {}
+    var btn = box.querySelector('.trp-play'),
+        fill = box.querySelector('.trp-fill'),
+        inner = fill ? fill.firstElementChild : null,
+        cur = box.querySelector('.trp-cur'),
+        seek = box.querySelector('.trp-seek'),
+        volr = box.querySelector('.trp-volrange'),
+        dur = parseFloat(box.getAttribute('data-dur')) || 0,
+        scrubbing = false,
+        pendingP = null;
+
+    function paint(p) {
+      p = Math.max(0, Math.min(1, p || 0));
+      if (fill) fill.style.width = (p * 100) + '%';
+      if (inner) inner.style.width = p > 0 ? (100 / p) + '%' : '100%';
+      if (cur) cur.textContent = fmt(p * dur);
+    }
+    function setPlaying(on) {
+      box.classList.toggle('playing', on);
+      if (btn) btn.setAttribute('aria-label', on ? 'إيقاف مؤقت' : 'تشغيل التسجيل');
+      try {
+        if (window.__trRadio) { if (on) window.__trRadio.pauseForPlayer(); else window.__trRadio.resumeAfterPlayer(); }
+      } catch (e) {}
+    }
+    audio.addEventListener('loadedmetadata', function () {
+      if (isFinite(audio.duration) && audio.duration > 0) dur = audio.duration;
+      if (pendingP !== null) { audio.currentTime = pendingP * dur; paint(pendingP); }
+      else paint(audio.currentTime / (dur || 1));
+    });
+    audio.addEventListener('timeupdate', function () {
+      if (scrubbing) return;
+      if (pendingP !== null && audio.paused) return;
+      var p = audio.currentTime / (dur || 1);
+      paint(p);
+      if (seek && document.activeElement !== seek) seek.value = String(Math.round(p * 1000));
+    });
+    audio.addEventListener('ended', function () { setPlaying(false); paint(1); });
+    audio.addEventListener('pause', function () { setPlaying(false); });
+    audio.addEventListener('play', function () { setPlaying(true); });
+    if (btn) btn.addEventListener('click', function () {
+      if (audio.paused) { audio.play().catch(function () {}); } else { audio.pause(); }
+    });
+    function applySeek(p) {
+      pendingP = p;
+      paint(p);
+      if (!isFinite(dur)) return;
+      if (audio.readyState >= 1) {
+        try { audio.currentTime = p * dur; } catch (e) {}
+        return;
+      }
+      var once = function () {
+        audio.removeEventListener('loadedmetadata', once);
+        try { audio.currentTime = pendingP * dur; } catch (e) {}
+      };
+      audio.addEventListener('loadedmetadata', once);
+      try { audio.load(); } catch (e) {}
+    }
+    audio.addEventListener('seeked', function () {
+      if (pendingP !== null && !audio.paused) pendingP = null;
+    });
+    if (seek) {
+      seek.addEventListener('pointerdown', function () { scrubbing = true; });
+      seek.addEventListener('input', function () {
+        applySeek((parseFloat(seek.value) || 0) / 1000);
+      });
+      function done() { scrubbing = false; }
+      seek.addEventListener('pointerup', done);
+      seek.addEventListener('pointercancel', done);
+      seek.addEventListener('change', function () {
+        done();
+        applySeek((parseFloat(seek.value) || 0) / 1000);
+      });
+    }
+    if (volr) {
+      volr.addEventListener('input', function () { audio.volume = Math.max(0, Math.min(1, volr.value / 100)); });
+      audio.volume = volr.value / 100;
+    }
+  });
+})();
+
+/* قائمة الموبايل ولوحة شكل الصفحة */
+(function () {
+  var navBtn = document.querySelector('.navtoggle');
+  var navClose = document.querySelector('.navclose');
+  var appBtn = document.querySelector('.appearance-toggle');
+  function closeNav() { document.body.classList.remove('navopen'); if (navBtn) navBtn.setAttribute('aria-expanded', 'false'); }
+  if (navBtn) navBtn.addEventListener('click', function () {
+    document.body.classList.toggle('navopen');
+    navBtn.setAttribute('aria-expanded', document.body.classList.contains('navopen') ? 'true' : 'false');
+  });
+  if (navClose) navClose.addEventListener('click', closeNav);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeNav(); document.body.classList.remove('appearanceopen'); } });
+  if (appBtn) appBtn.addEventListener('click', function () {
+    document.body.classList.toggle('appearanceopen');
+    appBtn.setAttribute('aria-expanded', document.body.classList.contains('appearanceopen') ? 'true' : 'false');
+  });
+})();
+
+/* قفل القائمة عند اختيار عنصر أو الضغط خارجها */
+(function () {
+  function closeNav() { document.body.classList.remove('navopen'); var b = document.querySelector('.navtoggle'); if (b) b.setAttribute('aria-expanded', 'false'); }
+  var nav = document.querySelector('.mainnav');
+  if (nav) nav.addEventListener('click', function (e) { if (e.target.closest('a')) closeNav(); });
+  document.addEventListener('click', function (e) {
+    if (!document.body.classList.contains('navopen')) return;
+    if (e.target.closest('.mainnav') || e.target.closest('.navtoggle')) return;
+    closeNav();
+  });
+})();
+
+
+/* ===== راديو السمسمية: تشغيل في الخلفية على كل الصفحات ===== */
+(function () {
+  var btn = document.getElementById('radbtn');
+  if (!btn) return;
+  var hint = document.getElementById('radhint');
+  var pl = document.querySelector('.player, .player-outer');
+  if (pl && pl.parentNode) { document.body.classList.add('has-player'); pl.parentNode.insertBefore(btn, pl.nextSibling); }
+  var tracks = (btn.getAttribute('data-tracks') || '').split(',').filter(function (x) { return x; });
+  if (!tracks.length) return;
+  var scr = document.currentScript || document.querySelector('script[src$="assets/app.js"]');
+  var base = scr && scr.src ? scr.src.replace(/assets\/app\.js.*$/, '') + 'assets/audio/simsimiyya-' : '../assets/audio/simsimiyya-';
+  var ico = btn.querySelector('.radico'), lbl = btn.querySelector('.radlbl'), state = btn.querySelector('.radstate');
+  var L = {
+    on: btn.getAttribute('data-lbl-on') || 'وقّف الراديو',
+    off: btn.getAttribute('data-lbl-off') || 'شغّل الراديو',
+    son: btn.getAttribute('data-state-on') || 'شغال',
+    soff: btn.getAttribute('data-state-off') || 'متوقف'
+  };
+  var KEY = 'tr_radio_v1', HKEY = 'tr_radio_hint_v1', TARGET = 0.5;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var audio = new Audio();
+  audio.volume = 0;
+  var st = { on: true, i: 0, t: 0 };
+  try {
+    var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (s && typeof s === 'object') {
+      st.on = s.on !== false;
+      st.i = Math.min(Math.max(0, parseInt(s.i, 10) || 0), tracks.length - 1);
+      st.t = Math.max(0, parseFloat(s.t) || 0);
+    }
+  } catch (e) {}
+  var lastSave = 0;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ on: st.on, i: st.i, t: audio.currentTime || st.t || 0 })); } catch (e) {}
+  }
+  function paint(playing) {
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    lbl.textContent = playing ? L.on : L.off;
+    state.textContent = playing ? L.son : L.soff;
+    ico.textContent = playing ? '❚❚' : '▶';
+  }
+  function file(i) { var n = String(tracks[i]); return base + (n.length < 2 ? '0' + n : n) + '.mp3'; }
+  function setSrc(i, t) {
+    audio.preload = 'auto';
+    audio.src = file(i);
+    if (t > 1) {
+      var once = function () { audio.removeEventListener('loadedmetadata', once); try { audio.currentTime = t; } catch (e) {} };
+      audio.addEventListener('loadedmetadata', once);
+    }
+    try { audio.load(); } catch (e) {}
+  }
+  var fadeT = null;
+  function fadeTo(v) {
+    if (fadeT) { clearInterval(fadeT); fadeT = null; }
+    if (reduce) { audio.volume = v; return; }
+    var step = v > audio.volume ? 0.05 : -0.05;
+    fadeT = setInterval(function () {
+      var nv = audio.volume + step;
+      if ((step > 0 && nv >= v) || (step < 0 && nv <= v)) { audio.volume = v; clearInterval(fadeT); fadeT = null; }
+      else audio.volume = nv;
+    }, 100);
+  }
+  function hideHint() { if (hint) hint.hidden = true; }
+  var armed = false;
+  function askTap() {
+    if (armed) return;
+    armed = true;
+    try {
+      if (hint && !localStorage.getItem(HKEY)) { hint.hidden = false; setTimeout(hideHint, 5000); }
+    } catch (e) {}
+    ['click', 'touchstart', 'keydown', 'scroll'].forEach(function (ev) {
+      document.addEventListener(ev, onFirst, { passive: true });
+    });
+  }
+  function onFirst() {
+    ['click', 'touchstart', 'keydown', 'scroll'].forEach(function (ev) { document.removeEventListener(ev, onFirst); });
+    armed = false;
+    try { localStorage.setItem(HKEY, '1'); } catch (e) {}
+    hideHint();
+    if (st.on) { audio.volume = 0; var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+  function start() {
+    Array.prototype.forEach.call(document.querySelectorAll('.trp'), function (b) {
+      var pv = b._trAudio;
+      if (pv && !pv.paused) { try { pv.pause(); } catch (e) {} }
+    });
+    if (!audio.src) setSrc(st.i, st.t);
+    st.on = true;
+    audio.volume = 0;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { paint(false); });
+    save();
+  }
+  audio.addEventListener('playing', function () { st.on = true; paint(true); fadeTo(TARGET); hideHint(); save(); });
+  audio.addEventListener('pause', function () { paint(false); save(); });
+  audio.addEventListener('ended', function () {
+    st.i = (st.i + 1) % tracks.length; st.t = 0;
+    setSrc(st.i, 0);
+    var p = audio.play(); if (p && p.catch) p.catch(function () {});
+  });
+  audio.addEventListener('timeupdate', function () {
+    st.t = audio.currentTime;
+    var now = Date.now();
+    if (now - lastSave > 5000) { lastSave = now; save(); }
+  });
+  btn.addEventListener('click', function () {
+    if (audio.paused) { start(); }
+    else { st.on = false; fadeTo(0); save(); setTimeout(function () { audio.pause(); }, 260); }
+  });
+  /* ما يتعارضش مع مشغل الحلقة: لو مشغل الصفحة اشتغل، الراديو يسكت مؤقتًا ويرجع بعده */
+  var suspended = false;
+  document.addEventListener('play', function (e) {
+    if (e.target === audio) return;
+    if (!audio.paused) { suspended = true; audio.pause(); }
+  }, true);
+  document.addEventListener('pause', function (e) {
+    if (e.target === audio) return;
+    suspended = false;
+  }, true);
+  document.addEventListener('ended', function (e) {
+    if (e.target === audio) return;
+    suspended = false;
+  }, true);
+  window.__trRadio = {
+    pauseForPlayer: function () {
+      if (audio.paused) return;
+      suspended = true;
+      audio.pause();
+    },
+    resumeAfterPlayer: function () { suspended = false; }
+  };
+  window.addEventListener('pagehide', save);
+  window.addEventListener('beforeunload', save);
+  paint(false);
+  st.on = false;
+  save();
+  /* مفيش تشغيل تلقائي: الراديو ما يبدأش غير بدوسة المستخدم، وفي صفحة الأغنية يفضل واقف */
+  setSrc(st.i, st.t);
+})();
+
+/* ===== معالم بورسعيد المبهتة: تختار صورة مختلفة حسب الصفحة ===== */
+(function () {
+  var els = document.querySelectorAll('.lms .lm');
+  if (!els.length) return;
+  var imgs = ['lighthouse-1930s', 'harbour-boats-1915', 'street-1910s',
+              'harbour-suez-entrance-19c', 'map-1914', 'manakh-2014'];
+  var scr = document.currentScript || document.querySelector('script[src$="assets/app.js"]');
+  var base = scr && scr.src ? scr.src.replace(/assets\/app\.js.*$/, '') + 'assets/img/lm/' : '../assets/img/lm/';
+  var p = location.pathname, h = 7;
+  for (var i = 0; i < p.length; i++) { h = (h * 31 + p.charCodeAt(i)) >>> 0; }
+  for (var k = 0; k < els.length; k++) {
+    els[k].style.backgroundImage = 'url("' + base + imgs[(h + k) % imgs.length] + '.webp")';
+  }
+})();
+
+/* ===== عارض البوستر: يفتح الصورة بدقتها الأصلية ===== */
+(function () {
+  var imgs = [].slice.call(document.querySelectorAll(
+    'img.item-cover, .rcover img, img[data-zoom], .gallery-grid img, img.figure-img, .item-figure img, img.tl-img'));
+  if (!imgs.length) return;
+  var ov = document.createElement('div');
+  ov.className = 'lbx'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+  ov.setAttribute('aria-label', 'البوستر بالحجم الكامل'); ov.hidden = true;
+  ov.innerHTML = '<button class="lbx-x" type="button" aria-label="إغلاق">×</button><img alt="" decoding="async">';
+  document.body.appendChild(ov);
+  var big = ov.querySelector('img'), x = ov.querySelector('.lbx-x'), last = null;
+  function open(src, alt) {
+    big.src = src; big.alt = alt || '';
+    ov.hidden = false;
+    document.documentElement.classList.add('lbx-open');
+    last = document.activeElement;
+    try { x.focus(); } catch (e) {}
+  }
+  function close() {
+    ov.hidden = true;
+    document.documentElement.classList.remove('lbx-open');
+    big.removeAttribute('src');
+    if (last && last.focus) { try { last.focus(); } catch (e) {} }
+  }
+  ov.addEventListener('click', function (e) { if (e.target === ov || e.target === x) { close(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) { close(); } });
+  imgs.forEach(function (im) {
+    var card = im.closest('a');
+    var src = function () { return im.currentSrc || im.src; };
+    if (card) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'rzoom'; b.setAttribute('aria-label', 'تكبير البوستر');
+      b.innerHTML = '⤢';
+      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); open(src(), im.alt); });
+      im.parentNode.appendChild(b);
+    } else {
+      im.classList.add('zoomable');
+      im.addEventListener('click', function () { open(src(), im.alt); });
+    }
+  });
+})();
+
+/* ===== الديسكتوب: زر «ابعت مادتك» في الهيرو + البحث داخل الهيدر ===== */
+(function () {
+  var mq = window.matchMedia('(min-width: 1024px)');
+  function arrange() {
+    var header = document.querySelector('header.wrap');
+    if (!header) return;
+    var search = document.querySelector('main > .home-search');
+    var intro = header.querySelector('.site-intro');
+    if (mq.matches) {
+      if (search && !header.contains(search)) { header.appendChild(search); }
+      if (intro && !header.querySelector('.hero-cta')) {
+        var src = header.querySelector('.mainnav a[href$="submit/index.html"] .navtile-lb');
+        if (src) {
+          var a = document.createElement('a');
+          a.className = 'hero-cta';
+          a.href = header.querySelector('.mainnav a[href$="submit/index.html"]').getAttribute('href');
+          a.innerHTML = src.textContent.trim() + ' <span aria-hidden="true">←</span>';
+          intro.parentNode.insertBefore(a, intro.nextSibling);
+        }
+      }
+    } else {
+      if (search && !document.querySelector('main > .home-search')) {
+        var main = document.getElementById('main');
+        if (main) main.insertBefore(search, main.firstChild);
+      }
+      var c = header.querySelector('.hero-cta');
+      if (c) c.remove();
+    }
+  }
+  arrange();
+  if (mq.addEventListener) mq.addEventListener('change', arrange);
+  window.addEventListener('load', arrange);
+})();
+
+/* ===== الصفحات الداخلية: هيدر مختصر ===== */
+(function () {
+  var p = location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
+  if (p !== '' && p.indexOf('/radio') !== 0 ? true : p !== '') { document.body.classList.add('inner'); }
+  if (p === '') { document.body.classList.remove('inner'); }
+})();

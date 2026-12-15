@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330" width="400" height="330" role="img" aria-label="رسم توضيحي تقريبي لمسار الفرع البيلوزي ومكان الفرما وتنيس وبورسعيد">
+  <title>مسار الفرع البيلوزي ومكان الفرما وتنيس بالنسبة لبورسعيد — رسم توضيحي تقريبي</title>
+  <rect x="0" y="0" width="400" height="330" fill="#f7efdc"/>
+  <rect x="0" y="0" width="400" height="82" fill="#cfe8f2"/>
+  <path d="M0 82 C 60 76 120 86 190 80 C 250 74 330 84 400 78" fill="none" stroke="#a9c6d4" stroke-width="2"/>
+
+  <path d="M25 330 C 45 290 80 240 118 205" fill="none" stroke="#4a8f9e" stroke-width="7" stroke-linecap="round"/>
+  <path d="M118 205 C 100 170 88 125 84 84" fill="none" stroke="#9aa3a8" stroke-width="3" stroke-dasharray="7 5"/>
+  <path d="M118 205 C 138 168 152 125 156 84" fill="none" stroke="#9aa3a8" stroke-width="3" stroke-dasharray="7 5"/>
+  <path d="M118 205 C 175 196 232 184 268 158 C 298 137 316 114 322 88" fill="none" stroke="#A9711F" stroke-width="5" stroke-linecap="round"/>
+
+  <path d="M182 122 C 204 111 254 111 268 124 C 278 134 272 155 254 163 C 226 174 196 170 188 156 C 180 144 178 132 182 122 Z" fill="#d9ecf4" stroke="#a8c8d8" stroke-width="1.5"/>
+  <text x="232" y="161" text-anchor="middle" direction="rtl" font-size="9.5" fill="#2b6b80">بحيرة المنزلة</text>
+
+  <path d="M285 86 C 296 180 302 260 308 330" fill="none" stroke="#4a90a4" stroke-width="3" stroke-dasharray="7 4"/>
+  <text x="338" y="215" text-anchor="middle" direction="rtl" font-size="10" fill="#4a7a8a">قناة السويس</text>
+  <text x="356" y="255" text-anchor="middle" direction="rtl" font-size="10" fill="#8a7a5f">سيناء</text>
+  <text x="150" y="272" text-anchor="middle" direction="rtl" font-size="11" fill="#8a7a5f">دلتا النيل</text>
+
+  <circle cx="222" cy="140" r="4.5" fill="#8C1D18"/>
+  <text x="222" y="127" text-anchor="middle" direction="rtl" font-size="12.5" font-weight="700" fill="#8C1D18">تنيس</text>
+
+  <circle cx="285" cy="86" r="4" fill="#1f1f1f"/>
+  <text x="258" y="106" text-anchor="middle" direction="rtl" font-size="12" font-weight="700" fill="#1f1f1f">بورسعيد</text>
+
+  <circle cx="322" cy="88" r="4.5" fill="#8C1D18"/>
+  <text x="338" y="108" text-anchor="middle" direction="rtl" font-size="12" font-weight="700" fill="#8C1D18">الفرما</text>
+  <text x="338" y="121" text-anchor="middle" direction="rtl" font-size="9" fill="#8C1D18">(بيلوزيوم)</text>
+
+  <text x="140" y="46" text-anchor="middle" direction="rtl" font-size="14" fill="#0f5a72">البحر المتوسط</text>
+</svg>

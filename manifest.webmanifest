@@ -1,0 +1,48 @@
+{
+ "name": "تراسينه — توثيق تراث بورسعيد",
+ "short_name": "تراسينه",
+ "description": "مبادرة توثيق التراث غير المادي لمدينة بورسعيد: أماكن، حكايات، كلام أهل البلد، وحقب زمنية.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./app/index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#fbf6ee",
+ "theme_color": "#8c1d18",
+ "categories": [
+  "education",
+  "books",
+  "reference"
+ ],
+ "icons": [
+  {
+   "src": "assets/img/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/img/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/img/icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "البحث",
+   "url": "./search/index.html"
+  },
+  {
+   "name": "الأماكن",
+   "url": "./places/index.html"
+  }
+ ]
+}
