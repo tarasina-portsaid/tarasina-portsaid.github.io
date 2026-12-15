@@ -12,13 +12,23 @@
     document.getElementById('mudlbc').focus(); }
   function close(){ lb.hidden=true; document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
   document.querySelectorAll('.mud-facade').forEach(function(btn){
-    btn.addEventListener('click', function(){
+    btn.addEventListener('click', function(ev){
+      if(btn.tagName==='A') ev.preventDefault();
       var box=btn.parentNode, f=document.createElement('iframe');
       f.src=btn.getAttribute('data-embed');
       f.title=btn.getAttribute('aria-label')||'';
-      f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture');
+      f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
       f.setAttribute('allowfullscreen','');
+      f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
       box.innerHTML=''; box.appendChild(f);
+      var tries=0;
+      var iv=setInterval(function(){
+        try{
+          f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'mud'}),'*');
+          f.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*');
+        }catch(e){}
+        if(++tries>5) clearInterval(iv);
+      },1200);
     });
   });
   document.querySelectorAll('.mud-fig').forEach(function(b){
