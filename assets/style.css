@@ -1811,15 +1811,15 @@ body:has(.h56) .h56 { padding-top: 6px; }
 /* تشغيل أوتوماتيك: زرار كبير لو المتصفح رفض + زرار ستوب */
 .trp{position:relative}
 .trp-body{position:relative}
-.trp-bigplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;
+.trp-bigplay{position:absolute;top:calc(50% + 10px);left:50%;transform:translate(-50%,-50%);z-index:4;
   display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 16px;border:0;border-radius:16px;
   background:rgba(20,40,26,.62);color:#fff;font:700 17px/1.25 "IBM Plex Sans Arabic",sans-serif;cursor:pointer;
   -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .trp-bigplay[hidden]{display:none}
-.trp-bigplay .bp-ico{width:84px;height:84px;border-radius:50%;background:#8c1d18;display:flex;align-items:center;justify-content:center;
+.trp-bigplay .bp-ico{width:72px;height:72px;border-radius:50%;background:#8c1d18;display:flex;align-items:center;justify-content:center;
   box-shadow:0 10px 24px rgba(70,25,20,.45)}
-.trp-bigplay .bp-ico svg{width:42px;height:42px;fill:#fff;margin-inline-start:3px}
-.trp-bigplay .bp-lbl{max-width:270px;text-align:center;line-height:1.35}
+.trp-bigplay .bp-ico svg{width:36px;height:36px;fill:#fff;margin-inline-start:3px}
+.trp-bigplay .bp-lbl{max-width:250px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
 .trp.needs-tap .trp-wave{opacity:.45}
 .trp-stoprow{display:flex;justify-content:flex-start;margin-top:10px}
 .trp-stoprow[hidden]{display:none}
