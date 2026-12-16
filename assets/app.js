@@ -1006,3 +1006,42 @@
     });
   }
 })();
+
+/* لينك الصفحة: نسخ بزر، وبديل لو المتصفح رفض الـclipboard */
+(function () {
+  var btns = document.querySelectorAll('[data-copy-link]');
+  if (!btns.length) return;
+  Array.prototype.forEach.call(btns, function (btn) {
+    var box = btn.parentNode ? btn.parentNode.parentNode : null;
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy-link') || '';
+      var field = box ? box.querySelector('.linkcopy-url') : null;
+      var label = btn.textContent;
+      var ok = function () {
+        btn.textContent = 'اتنسخ';
+        btn.className = btn.className.replace(/\s*is-fail/g, '') + ' is-ok';
+        if (field) field.className = field.className.replace(/\s*is-fail/g, '');
+        setTimeout(function () { btn.textContent = label; btn.className = btn.className.replace(/\s*is-ok/g, ''); }, 2000);
+      };
+      var fail = function () {
+        if (field) { field.className += ' is-fail'; field.focus(); try { field.select(); } catch (e) {} }
+        btn.textContent = 'علّم على اللينك وانسخه';
+        setTimeout(function () { btn.textContent = label; }, 3000);
+      };
+      var legacy = function () {
+        if (!field) { fail(); return; }
+        try {
+          field.removeAttribute('readonly');
+          field.focus(); field.select();
+          try { field.setSelectionRange(0, 99999); } catch (e) {}
+          var done = document.execCommand('copy');
+          field.setAttribute('readonly', 'readonly');
+          if (done) { ok(); } else { fail(); }
+        } catch (e) { fail(); }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, legacy);
+      } else { legacy(); }
+    });
+  });
+})();

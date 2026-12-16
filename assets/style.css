@@ -1792,3 +1792,17 @@ body:has(.h56) .h56 { padding-top: 6px; }
   border-style: solid; border-width: 15px 0 15px 24px; border-color: transparent transparent transparent #FBF1DF;
   transform: translateX(4px); }
 .mud-facade:hover .mud-play, .mud-facade:focus-visible .mud-play { background: #9A2B23; }
+
+/* لينك الصفحة تحت المشغّل */
+.linkcopy{margin:16px 0 8px;padding:12px 14px;border:1px solid rgba(199,154,78,.55);border-radius:12px;
+  background:linear-gradient(180deg,#fffcf5,#f8f0e0);box-shadow:0 2px 10px rgba(42,21,8,.06)}
+.linkcopy-label{display:block;font:600 15px/1.2 "IBM Plex Sans Arabic",sans-serif;color:#8a6a2e;margin-bottom:8px}
+.linkcopy-row{display:flex;gap:10px;align-items:stretch}
+.linkcopy-url{flex:1 1 auto;min-width:0;padding:10px 12px;border:1px solid rgba(199,154,78,.45);border-radius:9px;
+  background:#fffdf8;color:#3a2a1a;font:500 15px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;text-align:left}
+.linkcopy-url.is-fail{background:#fff3d6;border-color:#c98a2e;box-shadow:0 0 0 2px rgba(201,138,46,.28)}
+.linkcopy-btn{flex:0 0 auto;padding:10px 16px;border:1px solid #8a6a2e;border-radius:9px;background:#8c1d18;color:#fff;
+  font:700 15px/1 "IBM Plex Sans Arabic",sans-serif;cursor:pointer;white-space:nowrap}
+.linkcopy-btn:active{transform:translateY(1px)}
+.linkcopy-btn.is-ok{background:#1f6b3a;border-color:#1f6b3a}
+@media (max-width:520px){.linkcopy-row{flex-direction:column}.linkcopy-btn{width:100%}}
