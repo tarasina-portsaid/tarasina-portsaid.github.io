@@ -1015,10 +1015,12 @@
     var box = btn.parentNode ? btn.parentNode.parentNode : null;
     btn.addEventListener('click', function () {
       var text = btn.getAttribute('data-copy-link') || '';
+      var okLabel = btn.getAttribute('data-ok') || 'اتنسخ';
+      var failLabel = btn.getAttribute('data-fail') || 'علّم على اللينك وانسخه';
       var field = box ? box.querySelector('.linkcopy-url') : null;
       var label = btn.textContent;
       var ok = function () {
-        btn.textContent = 'اتنسخ';
+        btn.textContent = okLabel;
         btn.className = btn.className.replace(/\s*is-fail/g, '') + ' is-ok';
         if (field) field.className = field.className.replace(/\s*is-fail/g, '');
         setTimeout(function () { btn.textContent = label; btn.className = btn.className.replace(/\s*is-ok/g, ''); }, 2000);
@@ -1028,7 +1030,7 @@
           field.className += ' is-fail';
           try { var rg = document.createRange(); rg.selectNodeContents(field); var sl = window.getSelection(); sl.removeAllRanges(); sl.addRange(rg); } catch (e) {}
         }
-        btn.textContent = 'علّم على اللينك وانسخه';
+        btn.textContent = failLabel;
         setTimeout(function () { btn.textContent = label; }, 3000);
       };
       var legacy = function () {
