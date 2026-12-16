@@ -991,12 +991,18 @@
   function add() { if (!document.querySelector('.app-back')) document.body.appendChild(bar); }
   if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
 
-  if (history.length <= 1) {
-    try { history.pushState({ tsBack: 1 }, '', location.href); } catch (e) {}
+  var sameSite = false;
+  try { sameSite = !!document.referrer && document.referrer.indexOf(location.origin) === 0; } catch (e) {}
+  if (isSong && !sameSite) {
+    /* الصفحة دي أول حاجة اتفتحت جوه التطبيق (لينك من بره): نضمن إن الرجوع يودّي للقايمة مش يقفل */
+    try {
+      history.replaceState({ tsCold: 1 }, '', location.href);
+      history.pushState({ tsPage: 1 }, '', location.href);
+    } catch (e) {}
     window.addEventListener('popstate', function () {
-      if (Date.now() - (window.__tsLbxPop || 0) < 800) return; /* ده رجوع من عارض الصورة، مش خروج */
+      if (Date.now() - (window.__tsLbxPop || 0) < 800) return;
       if (document.querySelector('.lbx:not([hidden])')) return;
-      location.replace(target);
+      if (history.state && history.state.tsCold) { location.replace(target); }
     });
   }
 })();
