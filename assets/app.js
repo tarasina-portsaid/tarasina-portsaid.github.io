@@ -782,13 +782,23 @@
     document.documentElement.classList.add('lbx-open');
     last = document.activeElement;
     try { x.focus(); } catch (e) {}
+    try { if (!(history.state && history.state.lbx)) history.pushState({ lbx: 1 }, '', location.href); } catch (e) {}
   }
-  function close() {
+  function hide() {
     ov.hidden = true;
     document.documentElement.classList.remove('lbx-open');
     big.removeAttribute('src');
     if (last && last.focus) { try { last.focus(); } catch (e) {} }
   }
+  function close() {
+    var pushed = false;
+    try { pushed = !!(history.state && history.state.lbx); } catch (e) {}
+    hide();
+    if (pushed) { try { history.back(); } catch (e) {} }
+  }
+  window.addEventListener('popstate', function () {
+    if (!ov.hidden) { hide(); window.__tsLbxPop = Date.now(); }
+  });
   ov.addEventListener('click', function (e) { if (e.target === ov || e.target === x) { close(); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) { close(); } });
   imgs.forEach(function (im) {
@@ -983,6 +993,10 @@
 
   if (history.length <= 1) {
     try { history.pushState({ tsBack: 1 }, '', location.href); } catch (e) {}
-    window.addEventListener('popstate', function () { location.replace(target); });
+    window.addEventListener('popstate', function () {
+      if (Date.now() - (window.__tsLbxPop || 0) < 800) return; /* ده رجوع من عارض الصورة، مش خروج */
+      if (document.querySelector('.lbx:not([hidden])')) return;
+      location.replace(target);
+    });
   }
 })();
