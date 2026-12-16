@@ -935,3 +935,28 @@
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { step(dx < 0 ? 1 : -1); }
   }, { passive: true });
 })();
+
+/* ------- عدّاد التطبيق: التثبيت والفتح في وضع standalone ------- */
+(function () {
+  'use strict';
+  function send(name) {
+    var n = 0;
+    (function go() {
+      if (window.umami && typeof window.umami.track === 'function') {
+        try { window.umami.track(name); } catch (e) {}
+        return;
+      }
+      if (n++ < 24) setTimeout(go, 250);
+    })();
+  }
+  window.addEventListener('appinstalled', function () { send('app_install'); });
+  var sa = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  if (sa) {
+    var seen = false;
+    try {
+      seen = sessionStorage.getItem('ts_app_open') === '1';
+      if (!seen) sessionStorage.setItem('ts_app_open', '1');
+    } catch (e) { seen = false; }
+    if (!seen) send('app_open_standalone');
+  }
+})();
