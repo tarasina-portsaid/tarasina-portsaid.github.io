@@ -1799,7 +1799,8 @@ body:has(.h56) .h56 { padding-top: 6px; }
 .linkcopy-label{display:block;font:600 15px/1.2 "IBM Plex Sans Arabic",sans-serif;color:#8a6a2e;margin-bottom:8px}
 .linkcopy-row{display:flex;gap:10px;align-items:stretch}
 .linkcopy-url{flex:1 1 auto;min-width:0;padding:10px 12px;border:1px solid rgba(199,154,78,.45);border-radius:9px;
-  background:#fffdf8;color:#3a2a1a;font:500 15px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;text-align:left}
+  background:#fffdf8;color:#3a2a1a;font:500 15px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;text-align:left;
+  word-break:break-all;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .linkcopy-url.is-fail{background:#fff3d6;border-color:#c98a2e;box-shadow:0 0 0 2px rgba(201,138,46,.28)}
 .linkcopy-btn{flex:0 0 auto;padding:10px 16px;border:1px solid #8a6a2e;border-radius:9px;background:#8c1d18;color:#fff;
   font:700 15px/1 "IBM Plex Sans Arabic",sans-serif;cursor:pointer;white-space:nowrap}

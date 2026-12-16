@@ -1024,18 +1024,22 @@
         setTimeout(function () { btn.textContent = label; btn.className = btn.className.replace(/\s*is-ok/g, ''); }, 2000);
       };
       var fail = function () {
-        if (field) { field.className += ' is-fail'; field.focus(); try { field.select(); } catch (e) {} }
+        if (field) {
+          field.className += ' is-fail';
+          try { var rg = document.createRange(); rg.selectNodeContents(field); var sl = window.getSelection(); sl.removeAllRanges(); sl.addRange(rg); } catch (e) {}
+        }
         btn.textContent = 'علّم على اللينك وانسخه';
         setTimeout(function () { btn.textContent = label; }, 3000);
       };
       var legacy = function () {
         if (!field) { fail(); return; }
         try {
-          field.removeAttribute('readonly');
-          field.focus(); field.select();
-          try { field.setSelectionRange(0, 99999); } catch (e) {}
+          var rng = document.createRange();
+          rng.selectNodeContents(field);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(rng);
           var done = document.execCommand('copy');
-          field.setAttribute('readonly', 'readonly');
           if (done) { ok(); } else { fail(); }
         } catch (e) { fail(); }
       };
