@@ -535,6 +535,66 @@
       paint(p);
       if (seek && document.activeElement !== seek) seek.value = String(Math.round(p * 1000));
     });
+    /* ---- تشغيل أوتوماتيك + زرار ستوب + زرار تشغيل كبير لو المتصفح رفض ---- */
+    var LANG = (document.documentElement.lang || 'ar').slice(0, 2);
+    var TXT = {
+      ar: { play: 'شغّل الأغنية', stop: 'ستوب', stopa: 'إيقاف تشغيل الأغنية' },
+      en: { play: 'Play the song', stop: 'Stop', stopa: 'Stop the song' },
+      fr: { play: 'Écouter la chanson', stop: 'Arrêter', stopa: 'Arrêter la chanson' },
+      de: { play: 'Song abspielen', stop: 'Stopp', stopa: 'Song stoppen' }
+    }[LANG] || { play: 'شغّل الأغنية', stop: 'ستوب', stopa: 'إيقاف تشغيل الأغنية' };
+    var STOPKEY = 'tr_autostop';
+    var body = box.querySelector('.trp-body');
+    var ttlEl = document.querySelector('.item-title');
+    var TTITLE = ttlEl ? ttlEl.textContent.trim() : '';
+    var BIGLBL = TTITLE ? (LANG === 'ar' ? 'شغّل «' + TTITLE + '»' : LANG === 'fr' ? 'Écouter « ' + TTITLE + ' »' : LANG === 'de' ? '«' + TTITLE + '» abspielen' : 'Play «' + TTITLE + '»') : TXT.play;
+    var big = document.createElement('button');
+    big.type = 'button';
+    big.className = 'trp-bigplay';
+    big.hidden = true;
+    big.innerHTML = '<span class="bp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>' +
+                    '<span class="bp-lbl">' + BIGLBL + '</span>';
+    if (body) { body.appendChild(big); }
+    var stopRow = document.createElement('div');
+    stopRow.className = 'trp-stoprow';
+    stopRow.hidden = true;
+    var stopBtn = document.createElement('button');
+    stopBtn.type = 'button';
+    stopBtn.className = 'trp-stop';
+    stopBtn.textContent = TXT.stop;
+    stopBtn.setAttribute('aria-label', TXT.stopa);
+    stopRow.appendChild(stopBtn);
+    box.appendChild(stopRow);
+    function showBig(on) { big.hidden = !on; box.classList.toggle('needs-tap', !!on); }
+    function stoppedBefore() { try { return sessionStorage.getItem(STOPKEY) === '1'; } catch (e) { return false; } }
+    function markStopped(v) { try { if (v) { sessionStorage.setItem(STOPKEY, '1'); } else { sessionStorage.removeItem(STOPKEY); } } catch (e) {} }
+    function playNow() {
+      markStopped(false);
+      var pr = audio.play();
+      if (pr && pr.catch) { pr.catch(function () { showBig(true); }); }
+    }
+    big.addEventListener('click', function () { playNow(); });
+    stopBtn.addEventListener('click', function () {
+      markStopped(true);
+      try { audio.pause(); audio.currentTime = 0; } catch (e) { audio.pause(); }
+      showBig(true);
+      setPlaying(false);
+      paint(0);
+    });
+    audio.addEventListener('playing', function () { showBig(false); stopRow.hidden = false; });
+    audio.addEventListener('pause', function () { stopRow.hidden = true; });
+    /* محاولة التشغيل الأوتوماتيك أول ما الصفحة تفتح */
+    function autoplay() {
+      if (stoppedBefore()) { showBig(true); return; }
+      markStopped(false);
+      var pr = audio.play();
+      if (pr && pr.catch) { pr.catch(function () { showBig(true); }); }
+    }
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      setTimeout(autoplay, 60);
+    } else {
+      document.addEventListener('DOMContentLoaded', function () { setTimeout(autoplay, 60); });
+    }
     audio.addEventListener('ended', function () { setPlaying(false); paint(1); });
     audio.addEventListener('pause', function () { setPlaying(false); });
     audio.addEventListener('play', function () { setPlaying(true); });
@@ -746,8 +806,18 @@
   paint(false);
   st.on = false;
   save();
-  /* مفيش تشغيل تلقائي: الراديو ما يبدأش غير بدوسة المستخدم، وفي صفحة الأغنية يفضل واقف */
   setSrc(st.i, st.t);
+  /* تشغيل تلقائي في صفحة الراديو بس (مش في صفحة أغنية، عشان مايشتغلش صوتين مع بعض) */
+  if (!document.querySelector('.trp')) {
+    setTimeout(function () {
+      st.on = true;
+      audio.volume = 0;
+      var p = audio.play();
+      if (p && p.catch) {
+        p.catch(function () { st.on = false; paint(false); askTap(); });
+      }
+    }, 120);
+  }
 })();
 
 /* ===== معالم بورسعيد المبهتة: تختار صورة مختلفة حسب الصفحة ===== */
