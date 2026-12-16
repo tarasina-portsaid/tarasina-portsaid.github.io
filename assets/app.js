@@ -960,3 +960,29 @@
     if (!seen) send('app_open_standalone');
   }
 })();
+
+/* ------- الرجوع جوه التطبيق المتثبت: يرجّع للقايمة بدل ما يقفل ------- */
+(function () {
+  'use strict';
+  var sa = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  if (!sa) return;
+  var path = location.pathname;
+  var isSong = /\/radio\/simsimiyya-[0-9]+\//.test(path);
+  var target = isSong ? '/radio/' : '/app/';
+
+  var bar = document.createElement('a');
+  bar.className = 'app-back';
+  bar.setAttribute('href', target);
+  bar.setAttribute('rel', 'prev');
+  bar.textContent = isSong ? 'رجوع لقايمة الأغاني' : 'رجوع للتطبيق';
+  bar.style.cssText = 'position:fixed;bottom:14px;left:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;' +
+    'padding:11px 16px;border-radius:999px;background:#8c1d18;color:#fff;font:700 15px/1 "IBM Plex Sans Arabic",sans-serif;' +
+    'text-decoration:none;box-shadow:0 8px 22px rgba(70,25,20,.35)';
+  function add() { if (!document.querySelector('.app-back')) document.body.appendChild(bar); }
+  if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
+
+  if (history.length <= 1) {
+    try { history.pushState({ tsBack: 1 }, '', location.href); } catch (e) {}
+    window.addEventListener('popstate', function () { location.replace(target); });
+  }
+})();
