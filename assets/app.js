@@ -554,7 +554,10 @@
     big.hidden = true;
     big.innerHTML = '<span class="bp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>' +
                     '<span class="bp-lbl">' + BIGLBL + '</span>';
-    if (body) { body.appendChild(big); }
+    var mainRow = box.querySelector('.trp-main');
+    if (mainRow && mainRow.parentNode === box) { box.insertBefore(big, mainRow); }
+    else if (body) { body.insertBefore(big, body.firstChild); }
+    else { box.appendChild(big); }
     var stopRow = document.createElement('div');
     stopRow.className = 'trp-stoprow';
     stopRow.hidden = true;
