@@ -1826,3 +1826,7 @@ body:has(.h56) .h56 { padding-top: 6px; }
   font:700 15px/1 "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
 .trp-stop:active{transform:translateY(1px)}
 @media (max-width:420px){.trp-bigplay{padding:8px 12px;gap:6px}.trp-bigplay .bp-ico{width:58px;height:58px}}
+
+/* غلاف معتمد في أعلى صفحة (أبطال / ألبوم الميناء) */
+.album-cover{margin:6px 0 18px;max-width:460px}
+@media (max-width:520px){.album-cover{max-width:none;margin:4px 0 14px}}
