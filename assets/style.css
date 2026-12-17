@@ -1830,3 +1830,7 @@ body:has(.h56) .h56 { padding-top: 6px; }
 /* غلاف معتمد في أعلى صفحة (أبطال / ألبوم الميناء) */
 .album-cover{margin:6px 0 18px;max-width:460px}
 @media (max-width:520px){.album-cover{max-width:none;margin:4px 0 14px}}
+
+/* زرار «رجوع للتطبيق» العايم: مساحة محجوزة تحته عشان ما يغطيش المحتوى */
+html.has-appback body{padding-bottom:76px}
+html.has-appback{padding-bottom:env(safe-area-inset-bottom,0px)}
