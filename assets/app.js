@@ -1135,6 +1135,9 @@
     });
   });
 
+})();
+
+(function () {
   // البحث في نص الصفحات: فهرس JSON بيتبني مع الموقع
   var hitsBox = document.querySelector('[data-page-hits]');
   if (hitsBox) {
@@ -1219,5 +1222,4 @@
       if (hitInput.value) { loadIndex(); }
     }
   }
-
 })();
