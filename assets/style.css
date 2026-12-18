@@ -663,6 +663,7 @@ details.fold > summary { gap: 8px; }
 .mainnav a.navtile { display: inline-flex; align-items: center; gap: 8px; }
 .mainnav .navtile-ic { display: none; }
 .mainnav .navtile-ic svg { width: 26px; height: 26px; display: block; }
+.mainnav .navtile-face { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; display: block; background: #fff; border: 1px solid var(--hairline); }
 .navtile[data-g="1"] { --tile-bg: #F7ECD2; --tile-ink: #6E4E10; }
 .navtile[data-g="2"] { --tile-bg: #F6E2DC; --tile-ink: #8C1D18; }
 .navtile[data-g="3"] { --tile-bg: #FBF1DF; --tile-ink: #6B4A16; }
