@@ -1134,4 +1134,90 @@
       } else { legacy(); }
     });
   });
+
+  // البحث في نص الصفحات: فهرس JSON بيتبني مع الموقع
+  var hitsBox = document.querySelector('[data-page-hits]');
+  if (hitsBox) {
+    var hitsNote = document.querySelector('[data-page-hits-note]');
+    var hitInput = document.querySelector('[data-filter="text"]');
+    var hitIndex = null;
+    var hitBusy = false;
+    var HMARKS = /[\u064B-\u0652\u0670\u0640\u06D6-\u06ED\u200c\u200d]/g;
+    var HALIF = /[\u0622\u0623\u0625\u0671-\u0673]/g;
+    var HDIG = /[\u0660-\u0669\u06F0-\u06F9]/g;
+    function hnorm(v) {
+      v = (v || '').toString().toLowerCase();
+      v = v.replace(HMARKS, '').replace(HALIF, '\u0627');
+      v = v.replace(/\u0649/g, '\u064A').replace(/\u0626/g, '\u064A');
+      v = v.replace(/\u0629/g, '\u0647').replace(/\u0624/g, '\u0648');
+      v = v.replace(HDIG, function (d) {
+        var c = d.charCodeAt(0);
+        return String(c >= 0x06F0 ? c - 0x06F0 : c - 0x0660);
+      });
+      v = v.replace(/[^\w\u0600-\u06FF]+/g, ' ');
+      return ' ' + v.replace(/^ +| +$/g, '') + ' ';
+    }
+    function esc2(t) {
+      return String(t).replace(/[&<>"]/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+      });
+    }
+    function snippet(txt, term) {
+      var i = txt.toLowerCase().indexOf(term);
+      if (i < 0) { i = 0; }
+      var a = Math.max(0, i - 70), b = Math.min(txt.length, i + 130);
+      return (a > 0 ? '…' : '') + txt.slice(a, b) + (b < txt.length ? '…' : '');
+    }
+    function renderHits() {
+      var q = hitInput ? hitInput.value : '';
+      var terms = hnorm(q).split(' ').filter(Boolean);
+      if (!terms.length || !hitIndex) {
+        hitsBox.innerHTML = '';
+        if (hitsNote) {
+          hitsNote.textContent = 'البحث كمان بيدوّر جوه نص كل صفحات الموقع، مش في العناوين بس.';
+        }
+        return;
+      }
+      var found = [];
+      hitIndex.forEach(function (e) {
+        var hay = ' ' + hnorm(e.t) + hnorm(e.x);
+        var ok = true;
+        for (var i = 0; i < terms.length; i++) {
+          if (hay.indexOf(terms[i]) < 0) { ok = false; break; }
+        }
+        if (!ok) { return; }
+        var score = hnorm(e.t).indexOf(terms[0]) >= 0 ? 10 : 0;
+        found.push([score, e]);
+      });
+      found.sort(function (a, b) { return b[0] - a[0]; });
+      if (hitsNote) {
+        hitsNote.textContent = found.length
+          ? found.length + ' صفحة فيها الكلمة دي في نصّها'
+          : 'مفيش صفحة فيها الكلمة دي في نصّها.';
+      }
+      hitsBox.innerHTML = found.slice(0, 12).map(function (row) {
+        var e = row[1];
+        return '<a class="hit" href="' + (e.u ? '../' + e.u + 'index.html' : '../index.html') + '">' +
+          '<b class="hit-t">' + esc2(e.t) + '</b>' +
+          '<span class="hit-x">' + esc2(snippet(e.x, terms[0])) + '</span></a>';
+      }).join('');
+    }
+    function loadIndex() {
+      if (hitIndex || hitBusy) { return; }
+      hitBusy = true;
+      fetch('../search-index.json', { cache: 'force-cache' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { hitIndex = d; hitBusy = false; renderHits(); })
+        .catch(function () {
+          hitBusy = false;
+          if (hitsNote) { hitsNote.textContent = 'فهرس البحث مش متاح دلوقتي — جرّب تحديث الصفحة.'; }
+        });
+    }
+    if (hitInput) {
+      hitInput.addEventListener('input', function () { loadIndex(); renderHits(); });
+      hitInput.addEventListener('search', function () { loadIndex(); renderHits(); });
+      if (hitInput.value) { loadIndex(); }
+    }
+  }
+
 })();

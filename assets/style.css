@@ -1844,3 +1844,15 @@ html[dir="rtl"] .mud-lb-ico { transform: scaleX(-1); }
 /* زرار «رجوع للتطبيق» العايم: مساحة محجوزة تحته عشان ما يغطيش المحتوى */
 html.has-appback body{padding-bottom:76px}
 html.has-appback{padding-bottom:env(safe-area-inset-bottom,0px)}
+
+/* فهرس المحتويات */
+.index-list { columns: 2; column-gap: 28px; margin: 6px 0 20px; padding-inline-start: 18px; }
+.index-list li { margin: 0 0 7px; font-size: 17px; line-height: 1.7; break-inside: avoid; }
+@media (max-width: 700px) { .index-list { columns: 1; } }
+
+/* نتائج البحث في نص الصفحات */
+.page-hits { display: grid; gap: 10px; margin: 8px 0 26px; }
+.page-hits .hit { display: block; padding: 12px 16px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--card); text-decoration: none; color: var(--ink); }
+.page-hits .hit:hover { border-color: var(--border); }
+.page-hits .hit-t { display: block; color: var(--heading); font-size: 18px; margin-bottom: 4px; }
+.page-hits .hit-x { display: block; font-size: 16px; line-height: 1.8; color: var(--fg3); }
