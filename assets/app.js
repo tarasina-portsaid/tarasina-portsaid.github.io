@@ -845,8 +845,11 @@
   if (!imgs.length) return;
   var ov = document.createElement('div');
   ov.className = 'lbx'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
-  ov.setAttribute('aria-label', 'البوستر بالحجم الكامل'); ov.hidden = true;
-  ov.innerHTML = '<button class="lbx-x" type="button" aria-label="إغلاق">×</button><img alt="" decoding="async">';
+  ov.setAttribute('aria-label', 'عرض الصورة بالحجم الكامل'); ov.hidden = true;
+  var LB_LBL = { ar: 'رجوع للألبوم', en: 'Back to the album', fr: "Retour à l'album", de: 'Zurück zum Album' };
+  var LB_TXT = LB_LBL[(document.documentElement.lang || 'ar').slice(0, 2)] || LB_LBL.ar;
+  ov.setAttribute('aria-label', LB_TXT);
+  ov.innerHTML = '<button class="lbx-x" type="button"><span class="lbx-ico" aria-hidden="true">\u2190</span><span class="lbx-txt">' + LB_TXT + '</span></button><img alt="" decoding="async">';
   document.body.appendChild(ov);
   var big = ov.querySelector('img'), x = ov.querySelector('.lbx-x'), last = null;
   function open(src, alt) {
@@ -872,7 +875,7 @@
   window.addEventListener('popstate', function () {
     if (!ov.hidden) { hide(); window.__tsLbxPop = Date.now(); }
   });
-  ov.addEventListener('click', function (e) { if (e.target === ov || e.target === x) { close(); } });
+  ov.addEventListener('click', function (e) { if (e.target === ov || x.contains(e.target)) { close(); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) { close(); } });
   imgs.forEach(function (im) {
     var card = im.closest('a');
