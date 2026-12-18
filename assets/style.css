@@ -1556,6 +1556,7 @@ body:has(.h56) .h56 { padding-top: 6px; }
 
 /* صفحة المصور — أرشيف أندرسون */
 .and-head { display:grid; grid-template-columns:220px 1fr; gap:22px; align-items:start; margin:16px 0 6px; }
+.and-head.and-head-solo { grid-template-columns:minmax(0,1fr); }
 .and-portrait img { width:100%; height:auto; border-radius:14px; display:block; border:1px solid rgba(154,43,35,.18); }
 .and-slot { aspect-ratio:3/4; border-radius:14px; border:2px dashed rgba(154,43,35,.3); background:rgba(199,154,78,.10); display:grid; place-items:center; align-content:center; gap:6px; }
 .and-slot-i { font-size:32px; color:#B08347; line-height:1; }
