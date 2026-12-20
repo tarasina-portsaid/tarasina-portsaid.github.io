@@ -74,23 +74,29 @@
 <p class="lp-refline"><a class="lp-ref" href="https://tarasina-portsaid.github.io/sources/index.html#lesseps-src-33" aria-label="Source 33">(33)</a><a class="lp-ref" href="https://tarasina-portsaid.github.io/sources/index.html#lesseps-src-34" aria-label="Source 34">(34)</a><a class="lp-ref" href="https://tarasina-portsaid.github.io/sources/index.html#lesseps-src-35" aria-label="Source 35">(35)</a><a class="lp-ref" href="https://tarasina-portsaid.github.io/sources/index.html#lesseps-src-36" aria-label="Source 36">(36)</a><a class="lp-ref" href="https://tarasina-portsaid.github.io/sources/index.html#lesseps-src-37" aria-label="Source 37">(37)</a></p>
 <p class="lp-sublead"><a class="button" href="https://tarasina-portsaid.github.io/lesseps-statue/">Back to the statue file</a></p>
 </div>
-<style>    
+<style>
     .lp{max-width:860px;margin:0 auto;padding:8px 18px 60px}
-    .lp-h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:38px;line-height:1.35;margin:6px 0 14px;color:#1A0F08}
+    .lp-h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:32px;line-height:1.25;margin:8px 0 12px;color:var(--heading)}
+    @media(max-width:768px){.lp-h1{font-size:26px}}
     .lp-lead{font-size:20px;line-height:1.9;font-weight:500;color:var(--ink);margin-bottom:16px}
     .lp-how{font-size:17px;line-height:1.9;color:var(--fg3);background:rgba(169,113,31,.10);border-radius:10px;padding:10px 14px;margin:0 0 16px}
     .lp-how p{display:inline;margin:0;font-size:17px}
+    .lp-how a{color:var(--heading);text-decoration:none;border-bottom:1px solid rgba(169,113,31,.55);padding-bottom:1px;font-weight:600}
+    .lp-how a:hover{border-bottom-color:var(--primary)}
     .lp-nav{font-size:17px;line-height:2;color:var(--fg3);background:rgba(140,29,24,.05);border-radius:10px;padding:10px 14px;margin:0 0 22px}
     .lp-nav a{color:var(--heading);text-decoration:none;border-bottom:1px solid var(--hairline)}
     .lp-part{display:flex;align-items:center;gap:12px;margin:44px 0 18px;padding-bottom:10px;border-bottom:2px solid rgba(169,113,31,.35)}
     .lp-part .lp-ic{width:30px;height:30px;flex:0 0 30px;color:#A9711F}
-    .lp-part h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:27px;line-height:1.45;color:#1A0F08;margin:0;border:none;padding:0}
+    .lp-part h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:26px;line-height:1.35;color:var(--heading);margin:0;border:none;padding:0}
+    @media(max-width:768px){.lp-part h2{font-size:23px}}
     .lp-part-n{font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:600;font-size:15px;line-height:1.7;color:var(--on-primary);background:var(--primary);border-radius:999px;padding:3px 13px;flex:0 0 auto}
     .lp-h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:21px;color:#1A0F08;margin:18px 0 10px}
     .lp-link{margin:30px 0;padding:22px 22px 18px;border:1px solid var(--hairline);border-radius:16px;background:rgba(140,29,24,.035)}
     .lp-lk-badge{display:inline-block;font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:600;font-size:15px;line-height:1.7;color:var(--on-primary);background:var(--primary);border-radius:999px;padding:3px 15px;margin-bottom:10px}
     .lp-link h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:23px;color:#1A0F08;line-height:1.5;margin:0 0 12px;border-bottom:none;padding:0}
     .lp-lk-claim{font-size:20px;line-height:1.9;font-weight:500;color:var(--ink);margin:0 0 14px}
+    .lp-refline{margin:0 0 14px;font-size:15px;line-height:1.7;color:var(--heading)}
+    .lp-lk-claim .lp-refbox{margin-inline-start:4px}
     .lp-lk-close{margin:16px 0 0;font-size:17px;line-height:1.9;color:var(--heading);border-top:1px dashed var(--hairline);padding-top:10px}
     .lp-sublead{font-size:17px;line-height:1.9;color:var(--fg3);margin:18px 0 4px}
     .lp-sub{margin:14px 0 0;padding:0 0 0 14px;border-left:3px solid rgba(169,113,31,.45)}
@@ -104,18 +110,22 @@
     .lp-ev blockquote{margin:0;font-size:19px;line-height:1.9;color:var(--ink)}
     .lp-ev blockquote.lp-ltr{direction:ltr;text-align:left;font-family:Georgia,serif;font-size:17px;color:var(--ink)}
     .lp-tr{font-size:17px;line-height:1.9;color:var(--fg3);margin:8px 0 0}
+    .lp-ref{font-size:.72em;line-height:1;color:var(--heading);text-decoration:none;vertical-align:super;margin:0 2px;font-weight:600}
+    .lp-ref:hover{text-decoration:underline}
+    .lp-refbox{display:inline}
+    .lp-acc-body .lp-ev,.lp-acc-body blockquote{display:none}
     .lp-src{font-size:16px;line-height:1.8;color:var(--heading);margin:8px 0 0}
     .lp-tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
     .lp-tl:before{content:"";position:absolute;inset-inline-start:6px;top:10px;bottom:14px;width:2px;background:rgba(169,113,31,.5)}
     .lp-tl li{position:relative;padding:0 0 20px 30px;margin:0}
-    .lp-tl li:before{content:"";position:absolute;inset-inline-start:0;top:7px;width:14px;height:14px;border-radius:50%%;background:var(--primary);box-shadow:0 0 0 3px var(--page)}
+    .lp-tl li:before{content:"";position:absolute;inset-inline-start:0;top:7px;width:14px;height:14px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px var(--page)}
     .lp-tl-d{display:inline-block;font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:600;font-size:16px;line-height:1.6;color:var(--on-primary);background:var(--primary);border-radius:999px;padding:3px 15px;margin-bottom:8px}
     .lp-tl-h{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:20px;color:#1A0F08;margin:0 0 6px}
     .lp-tl-t{font-size:19px;line-height:1.9;color:var(--ink)}
     .lp-tl-s{font-size:16px;line-height:1.8;color:var(--heading);margin-top:6px}
     .lp-tl b{color:var(--heading)}
-    .lp-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 6px;max-width:100%%}
-    .lp-tbl{width:100%%;border-collapse:collapse;font-size:17px}
+    .lp-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 6px;max-width:100%}
+    .lp-tbl{width:100%;border-collapse:collapse;font-size:17px}
     .lp-tbl th{background:rgba(140,29,24,.08);color:#1A0F08;font-size:16px;text-align:left;padding:9px 10px;border-bottom:2px solid rgba(169,113,31,.45)}
     .lp-tbl td{padding:9px 10px;border-bottom:1px solid rgba(169,113,31,.22);line-height:1.8;color:var(--ink);vertical-align:top}
     .lp-tbl-d{white-space:nowrap;font-weight:700;color:var(--heading)}
@@ -126,12 +136,31 @@
     .lp-final p:last-child{font-size:20px;color:var(--heading);font-weight:700;margin-bottom:0}
     .lp-ds{display:flex;flex-direction:column;gap:14px}
     .lp-d{background:var(--card);border:1px solid var(--hairline);border-radius:10px;padding:14px 16px}
+    .lp-intro{font-size:19px;line-height:1.95;color:var(--ink);margin:2px 0 16px}
+    .lp-sum{background:rgba(169,113,31,.10);border-left:4px solid #A9711F;border-radius:12px;padding:14px 18px 10px;margin:0 0 18px}
+    .lp-sum-h{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:19px;color:var(--heading);margin-bottom:6px}
+    .lp-sum-l{margin:0;padding-inline-start:22px;list-style-type:decimal}
+    .lp-sum-l li{font-size:17.5px;line-height:1.9;color:var(--ink);margin-bottom:4px}
+    .lp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 22px}
+    .lp-stat{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:12px 14px;text-align:center}
+    .lp-stat-n{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:23px;line-height:1.35;color:var(--primary)}
+    .lp-stat-l{display:block;font-size:14.5px;line-height:1.7;color:var(--fg3);margin-top:4px}
+    @media(max-width:768px){.lp-stats{grid-template-columns:repeat(2,1fr)}.lp-stat-n{font-size:20px}}
+    .lp-pq{margin:16px 0 4px;padding:16px 20px;border-left:5px solid var(--primary);background:rgba(140,29,24,.05);border-radius:10px}
+    .lp-pq p{font-family:Georgia,"Times New Roman",serif;font-size:23px;line-height:1.8;color:#1A0F08;margin:0 0 8px;font-weight:600}
+    .lp-pq cite{display:block;font-style:normal;font-size:14.5px;line-height:1.7;color:var(--fg3)}
+    @media(max-width:600px){.lp-pq p{font-size:20px;line-height:1.85}}
+    .lp-sec + .lp-sec{margin-top:26px;padding-top:26px;border-top:1px solid rgba(169,113,31,.22)}
     .lp-d h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:19px;color:#1A0F08;margin-bottom:6px}
     .lp-d p{font-size:19px;line-height:1.9;color:var(--ink);margin:0}
     .lp-fig{margin:18px 0 6px;background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:12px}
-    .lp-fig img{width:100%%;height:auto;border-radius:8px;display:block}
+    .lp-fig img{width:100%;height:auto;border-radius:8px;display:block}
     .lp-fig figcaption{font-size:16px;line-height:1.8;color:var(--fg3);margin-top:10px}
+    .lp-figs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .lp-figs .lp-fig{margin:0}
+    @media(max-width:700px){.lp-figs{grid-template-columns:1fr}}
     .lp-cred{color:var(--fg3);font-size:15px}
+    .lp-cred bdi{white-space:nowrap}
     .lp-srcs{display:flex;flex-direction:column;gap:12px;padding-inline-start:18px}
     .lp-srcs li{font-size:17px;line-height:1.9;color:var(--ink)}
     .lp-u{color:var(--heading);direction:ltr;display:inline-block;word-break:break-all}
@@ -147,6 +176,9 @@
     .lp-gn{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:15px;color:var(--on-primary);background:var(--primary);border-radius:999px;padding:1px 11px}
     .lp-gt{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:17px;line-height:1.35;color:var(--heading)}
     .lp-gd{font-size:14.5px;line-height:1.6;color:var(--fg3)}
+    .lp-gwrap{display:flex;flex-direction:column;gap:8px}
+    .lp-gsub{display:block;text-align:center;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:14.5px;line-height:1.5;color:var(--heading);text-decoration:none;border:1px dashed rgba(169,113,31,.45);border-radius:10px;padding:6px 8px;background:rgba(169,113,31,.06)}
+    .lp-gsub:hover{background:rgba(169,113,31,.14);text-decoration:underline}
     .lp-acc{margin:16px 0;border:1px solid var(--hairline);border-radius:14px;background:rgba(255,255,255,.5);overflow:hidden}
     .lp-acc[open]{background:var(--card)}
     .lp-acc-sum{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px}
@@ -155,8 +187,41 @@
     .lp-caret{color:var(--heading);font-size:18px;transform:rotate(0deg);transition:transform .2s}
     .lp-acc[open] .lp-caret{transform:rotate(180deg)}
     .lp-acc-body{padding:0 16px 16px}
-    
-</style></main>
+    @media(max-width:600px){
+      .lp{padding:6px 6px 46px}
+      .lp-h1{font-size:25px;line-height:1.35}
+      .lp-lead{font-size:18px;line-height:1.85}
+      .lp-how{font-size:16px;line-height:1.8;padding:9px 12px}
+      .lp-link{padding:14px 6px 12px;border-radius:14px}
+      .lp-lk-claim{font-size:18px;line-height:1.85}
+      .lp-lk-close{font-size:16px;line-height:1.8}
+      .lp p,.lp-sec p,.lp-sub p,.lp-d p,.lp-part-sec p{font-size:18px;line-height:1.85}
+      .lp-sub{padding-inline-start:10px}
+      .lp-h3{font-size:19px}
+      .lp-sec h2,.lp-part h2{font-size:21px;line-height:1.4}
+      .lp-tl-t{font-size:17px;line-height:1.8}
+      .lp-tl-h{font-size:18px}
+      .lp-tl-s{font-size:15px}
+      .lp-idx-t{font-size:17px}
+      .lp-idx-d{font-size:15px;line-height:1.75}
+      .lp-gd{font-size:13.5px;line-height:1.55}
+      .lp-gt{font-size:16px}
+      .lp-tbl{font-size:15px}
+    }
+    .lp-idx{margin:20px 0 34px;border:1px solid var(--hairline);border-radius:16px;background:rgba(140,29,24,.035);padding:18px 18px 8px}
+    .lp-idx-h{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:24px;color:var(--heading);margin:0 0 6px}
+    .lp-idx-p{font-size:17px;line-height:1.8;color:var(--fg3);margin:0 0 10px}
+    .lp-idx-l{list-style:none;margin:0;padding:0}
+    .lp-idx-i{border-top:1px solid var(--hairline)}
+    .lp-idx-i:first-child{border-top:none}
+    .lp-idx-i a{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;text-decoration:none;color:var(--ink);border-radius:8px}
+    .lp-idx-i a:hover .lp-idx-t,.lp-idx-i a:focus-visible .lp-idx-t{color:var(--heading);text-decoration:underline}
+    .lp-idx-n{flex:0 0 auto;font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:600;font-size:15px;line-height:1.7;color:var(--on-primary);background:var(--primary);border-radius:999px;padding:2px 12px;margin-top:2px}
+    .lp-idx-b{display:block}
+    .lp-idx-t{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:20px;line-height:1.4;color:#1A0F08;margin-bottom:2px}
+    .lp-idx-d{display:block;font-size:16.5px;line-height:1.8;color:var(--fg3)}
+    @media(max-width:600px){.lp-idx-t{font-size:18px}.lp-idx-d{font-size:15.5px}}
+    </style></main>
 <section class="contact-strip wrap"><p class="contact-lead">Write to us</p><div class="contact-actions"><a class="button ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSeGz_Q5DQuRJN-iAP46RutD9PMgwlI6ZYaUC3D63A0j2KQWUw/viewform" target="_blank" rel="noopener">Message form</a><a class="button" href="https://www.facebook.com/share/18ZYJCBV1z/" target="_blank" rel="noopener">Tarasina page messages</a></div></section>
 <footer class="wrap site-footer">
   <p><a href="../../about/index.html">About</a> · <a href="https://tarasina-portsaid.github.io/heritage/">Port Said heritage</a> · <a href="../../radio/index.html">Radio</a> · <a href="https://tarasina-portsaid.github.io/gallery/">Gallery</a> · <a href="../../eras/index.html">Eras</a> · <a href="../../places/index.html">Places</a> · <a href="../../stories/index.html">Stories</a> · <a href="../../words/index.html">Words</a> · <a href="../../submit/index.html">Take part</a> · <a href="../../search/index.html">Search</a> · <a href="https://tarasina-portsaid.github.io/sources/">Sources</a> · <a href="https://tarasina-portsaid.github.io/app/">Mobile app</a> · <a href="../../privacy/index.html">Privacy and rights</a> · <a dir="rtl" lang="ar" href="https://tarasina-portsaid.github.io/lesseps-statue/p3/">Arabic site</a></p>
