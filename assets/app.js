@@ -1258,7 +1258,14 @@
   if (!btn) return;
   var last = window.pageYOffset || document.documentElement.scrollTop || 0;
   var hidden = false;
-  function show() { if (hidden) { btn.classList.remove('radhide'); hidden = false; } }
+  var narrow = window.matchMedia('(max-width:600px)');
+  var idleTimer = null;
+  function scheduleHide() {
+    if (!narrow.matches) return;
+    if (idleTimer) clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () { if (window.pageYOffset > 160) hide(); }, 2200);
+  }
+  function show() { if (hidden) { btn.classList.remove('radhide'); hidden = false; } scheduleHide(); }
   function hide() {
     if (hidden) return;
     if (btn.matches(':hover') || document.activeElement === btn) return;
@@ -1276,4 +1283,8 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Tab') show();
   });
+  /* على الشاشات الضيقة الزر ما يغطّيش النص: يبدأ مستخبي ويرجع مع الطلوع بس */
+  if (narrow.matches && (window.pageYOffset || 0) < 220) {
+    btn.classList.add('radhide'); hidden = true;
+  }
 })();

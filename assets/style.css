@@ -756,6 +756,11 @@ body.has-player .radbtn{position:static;inset:auto;width:auto;height:auto;min-he
   box-shadow:0 4px 14px rgba(24,16,12,.18)}
 body.has-player .radbtn .radtxt{display:flex}
 .site-footer{padding-bottom:104px}
+@media (max-width:600px){
+  .radbtn{width:46px;height:46px;min-height:46px;bottom:10px;inset-inline-end:8px;box-shadow:0 6px 16px rgba(24,16,12,.26)}
+  .radbtn .radico{width:30px;height:30px;font-size:15px}
+  .radbtn:hover,.radbtn:focus-visible{height:46px;padding:0 14px 0 10px}
+}
 @media (max-width:768px){.radbtn{min-height:60px;font-size:20px;padding:8px 18px 8px 14px}
   .radbtn .radico{width:38px;height:38px;font-size:17px}
   main.wrap{padding-bottom:96px}}
