@@ -746,9 +746,9 @@ details.fold > summary { gap: 8px; }
 .radbtn[aria-pressed="true"]{background:#8C1D18;color:#FBF6EE;border-color:#8C1D18}
 .radbtn[aria-pressed="true"] .radico{background:#FBF6EE;color:#8C1D18}
 .radbtn[aria-pressed="true"] .radstate{opacity:.9}
-.radhint{position:fixed;z-index:70;top:calc(env(safe-area-inset-top, 0px) + 10px);inset-inline:0;margin:0 auto;
-  width:max-content;max-width:min(92vw,420px);bottom:auto;
-  margin:0;background:#241512;color:#FBF6EE;font-size:17px;line-height:1.5;padding:12px 16px;
+.radhint{position:fixed;z-index:75;top:auto;bottom:86px;inset-inline:0;margin:0 auto;
+  width:max-content;max-width:min(92vw,420px);
+  background:#241512;color:#FBF6EE;font-size:17px;line-height:1.5;padding:12px 16px;
   border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.42);border:1px solid rgba(199,154,78,.35)}
 .radhint[hidden]{display:none}
 body.has-player .radbtn{position:static;inset:auto;width:auto;height:auto;min-height:52px;
