@@ -766,7 +766,7 @@
     if (p && p.catch) p.catch(function () { paint(false); });
     save();
   }
-  audio.addEventListener('playing', function () { st.on = true; paint(true); fadeTo(TARGET); hideHint(); save(); });
+  audio.addEventListener('playing', function () { st.on = true; claim(); paint(true); fadeTo(TARGET); hideHint(); save(); });
   audio.addEventListener('pause', function () { paint(false); save(); });
   audio.addEventListener('ended', function () {
     st.i = (st.i + 1) % tracks.length; st.t = 0;
@@ -776,7 +776,7 @@
   audio.addEventListener('timeupdate', function () {
     st.t = audio.currentTime;
     var now = Date.now();
-    if (now - lastSave > 5000) { lastSave = now; save(); }
+    if (now - lastSave > 1000) { lastSave = now; save(); }
   });
   btn.addEventListener('click', function () {
     if (audio.paused) { start(); }
@@ -804,8 +804,35 @@
     },
     resumeAfterPlayer: function () { suspended = false; }
   };
-  window.addEventListener('pagehide', save);
+  /* تاب واحد بس بيشغّل الصوت: أي تاب تاني بيوقف نفسه أول ما حد يبدأ */
+  var TAB = Math.random().toString(36).slice(2);
+  function claim() {
+    try { localStorage.setItem('tr_radio_claim', JSON.stringify({ id: TAB, t: Date.now() })); } catch (e) {}
+  }
+  window.addEventListener('storage', function (e) {
+    if (e.key !== 'tr_radio_claim' || !e.newValue) return;
+    var c; try { c = JSON.parse(e.newValue); } catch (err) { return; }
+    if (!c || c.id === TAB) return;
+    if (Date.now() - c.t > 15000) return;
+    if (!audio.paused) { st.on = false; audio.pause(); paint(false); save(); }
+  });
+  /* الخروج من الصفحة: وقّف الصوت (حتى لو الصفحة اتخزنت في bfcache) */
+  var leaving = false;
+  window.addEventListener('pagehide', function () {
+    leaving = !audio.paused;
+    save();
+    if (!audio.paused) { audio.pause(); }
+  });
   window.addEventListener('beforeunload', save);
+  /* الرجوع بالزرار: كمّل من نفس اللحظة */
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted || !leaving) return;
+    leaving = false;
+    st.on = true;
+    claim();
+    var p2 = audio.play();
+    if (p2 && p2.catch) { p2.catch(function () { st.on = false; paint(false); }); }
+  });
   paint(false);
   st.on = false;
   save();
