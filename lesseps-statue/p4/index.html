@@ -129,7 +129,11 @@
     .lp-fig{margin:18px 0 6px;background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:12px}
     .lp-fig img{width:100%;height:auto;border-radius:8px;display:block}
     .lp-fig figcaption{font-size:16px;line-height:1.8;color:var(--fg3);margin-top:10px}
+    .lp-figs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .lp-figs .lp-fig{margin:0}
+    @media(max-width:700px){.lp-figs{grid-template-columns:1fr}}
     .lp-cred{color:var(--fg3);font-size:15px}
+    .lp-cred bdi{white-space:nowrap}
     .lp-srcs{display:flex;flex-direction:column;gap:12px;padding-inline-start:18px}
     .lp-srcs li{font-size:17px;line-height:1.9;color:var(--ink)}
     .lp-u{color:var(--heading);direction:ltr;display:inline-block;word-break:break-all}

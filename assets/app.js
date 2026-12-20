@@ -1250,3 +1250,30 @@
     }
   }
 })();
+
+
+/* ===== زر الراديو العائم: يستخبى وقت القراءة (نزول) ويرجع مع الطلوع ===== */
+(function () {
+  var btn = document.getElementById('radbtn');
+  if (!btn) return;
+  var last = window.pageYOffset || document.documentElement.scrollTop || 0;
+  var hidden = false;
+  function show() { if (hidden) { btn.classList.remove('radhide'); hidden = false; } }
+  function hide() {
+    if (hidden) return;
+    if (btn.matches(':hover') || document.activeElement === btn) return;
+    btn.classList.add('radhide'); hidden = true;
+  }
+  window.addEventListener('scroll', function () {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (y > last + 6) { if (y > 220) hide(); }
+    else if (y < last - 6) show();
+    last = y;
+  }, { passive: true });
+  btn.addEventListener('mouseenter', show);
+  btn.addEventListener('focus', show);
+  btn.addEventListener('touchstart', show, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab') show();
+  });
+})();
