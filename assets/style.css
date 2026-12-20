@@ -1847,6 +1847,11 @@ html.has-appback{padding-bottom:env(safe-area-inset-bottom,0px)}
 
 /* فهرس المحتويات */
 .index-list { columns: 2; column-gap: 28px; margin: 6px 0 20px; padding-inline-start: 18px; }
+.file-subs { columns: 1; }
+.file-subs ul { list-style: none; margin: 6px 0 0; padding-inline-start: 22px; }
+.file-subs ul li { font-size: 16.5px; line-height: 1.7; }
+.file-subs ul li a { color: var(--fg3); }
+
 .index-list li { margin: 0 0 7px; font-size: 17px; line-height: 1.7; break-inside: avoid; }
 @media (max-width: 700px) { .index-list { columns: 1; } }
 
