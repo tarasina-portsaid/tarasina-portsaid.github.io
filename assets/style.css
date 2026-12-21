@@ -1871,3 +1871,18 @@ html.has-appback{padding-bottom:env(safe-area-inset-bottom,0px)}
 .page-hits .hit:hover { border-color: var(--border); }
 .page-hits .hit-t { display: block; color: var(--heading); font-size: 18px; margin-bottom: 4px; }
 .page-hits .hit-x { display: block; font-size: 16px; line-height: 1.8; color: var(--fg3); }
+
+/* بانر «أبطال ٥٦» في الرئيسية */
+.h56b{display:flex;gap:18px;align-items:stretch;text-decoration:none;color:var(--ink);
+  background:linear-gradient(180deg,#FBF4E6,#F6EBD8);border:1px solid rgba(169,113,31,.55);
+  border-radius:16px;overflow:hidden;margin:22px 0 26px;box-shadow:0 6px 18px rgba(90,60,20,.10)}
+.h56b-img{flex:0 0 38%;min-height:190px;background:#2b1c10}
+.h56b-img img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.15) contrast(1.02)}
+.h56b-t{padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.h56b-b{display:inline-block;align-self:flex-start;font-size:13px;font-weight:700;color:#fff;
+  background:#A9711F;border-radius:999px;padding:2px 12px}
+.h56b-t h3{font-family:"Noto Naskh Arabic",serif;font-weight:700;font-size:26px;margin:0;color:var(--heading)}
+.h56b-t p{margin:0;font-size:16px;line-height:1.85;color:var(--ink)}
+.h56b-c{font-size:15.5px;font-weight:700;color:var(--primary)}
+@media(max-width:640px){.h56b{flex-direction:column}.h56b-img{flex:none;height:150px;min-height:0}
+ .h56b-t{padding:16px 18px}.h56b-t h3{font-size:22px}}
