@@ -861,6 +861,7 @@
   var p = location.pathname, h = 7;
   for (var i = 0; i < p.length; i++) { h = (h * 31 + p.charCodeAt(i)) >>> 0; }
   for (var k = 0; k < els.length; k++) {
+    if (els[k].style.backgroundImage) continue;
     els[k].style.backgroundImage = 'url("' + base + imgs[(h + k) % imgs.length] + '.webp")';
   }
 })();
