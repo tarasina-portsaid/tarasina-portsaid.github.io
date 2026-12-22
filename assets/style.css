@@ -1889,3 +1889,10 @@ html.has-appback{padding-bottom:env(safe-area-inset-bottom,0px)}
 .h56b-c{font-size:15.5px;font-weight:700;color:var(--primary)}
 @media(max-width:640px){.h56b{flex-direction:column}.h56b-img{flex:none;height:150px;min-height:0}
  .h56b-t{padding:16px 18px}.h56b-t h3{font-size:22px}}
+.heritage-photos .g-note2 { color: var(--heading, #8c1d18); }
+
+/* التراث المعماري في صور */
+.heritage-photos .g-card img { height: 235px; }
+@media (max-width: 700px) { .heritage-photos .g-card img { height: 165px; } }
+.heritage-photos .g-note { font-size: 12px; direction: rtl; }
+.heritage-photos .g-note2 { color: var(--heading, #8c1d18); }
