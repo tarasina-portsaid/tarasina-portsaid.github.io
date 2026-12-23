@@ -1932,9 +1932,10 @@ html.has-appback{padding-bottom:env(safe-area-inset-bottom,0px)}
 h2.section-heading{
   position: relative;
   display: block;
-  font-size: clamp(23px, 1.1vw + 19px, 30px);
-  line-height: 1.45;
-  font-weight: 700;
+  font-size: clamp(26px, 1.5vw + 21px, 36px);
+  line-height: 1.4;
+  font-weight: 800;
+  letter-spacing: -.2px;
   color: var(--heading);
   background: linear-gradient(90deg, var(--band-strong), var(--band) 55%, rgba(169,113,31,.04));
   border-inline-start: 5px solid #A9711F;
