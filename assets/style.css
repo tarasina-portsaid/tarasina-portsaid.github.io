@@ -1932,7 +1932,9 @@ html.has-appback{padding-bottom:env(safe-area-inset-bottom,0px)}
 .body-text h3.body-h,
 .page h3.body-h,
 h2.section-heading,
-h2.body-h{
+h2.body-h,
+.lp h2,
+.lp-sum-h{
   position: relative;
   display: block;
   font-size: clamp(26px, 1.5vw + 21px, 36px);
