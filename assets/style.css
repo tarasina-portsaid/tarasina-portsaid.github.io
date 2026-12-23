@@ -1929,7 +1929,10 @@ html.has-appback{padding-bottom:env(safe-area-inset-bottom,0px)}
 /* عناوين الأقسام: شريط ملوّن خفيف + حد جانبي، تبان عنوان من أول نظرة */
 .section-heading,
 .body-h,
-h2.section-heading{
+.body-text h3.body-h,
+.page h3.body-h,
+h2.section-heading,
+h2.body-h{
   position: relative;
   display: block;
   font-size: clamp(26px, 1.5vw + 21px, 36px);
@@ -1948,7 +1951,7 @@ h2.section-heading{
 .body-h + p{ margin-top: .2em; }
 
 /* عناوين فرعية جوه المتن */
-.lp-h3, .lp-sub h3, .body-text h3{
+.lp-h3, .lp-sub h3{
   font-size: clamp(20px, .5vw + 17px, 23px);
   line-height: 1.55;
   font-weight: 700;
