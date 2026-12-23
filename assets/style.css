@@ -1987,3 +1987,9 @@ figure img{ border-radius: 12px; }
   .section-heading{ margin: 1.7em 0 .7em; padding: .45em .6em .5em; }
   .body-text p, .page p, .lp p{ max-width: none; }
 }
+
+/* محاذاة بداية للفقرات الطويلة: المتوسّط بيجهد العين في القراءة الطويلة */
+.body-text p, .page .body-text p, .lp p, .lp-sum li, .item-summary, .section-intro{
+  text-align: start;
+  text-wrap: pretty;
+}
