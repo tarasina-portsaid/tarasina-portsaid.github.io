@@ -1999,3 +1999,13 @@ figure img{ border-radius: 12px; }
   text-align: start;
   text-wrap: pretty;
 }
+
+/* تأكيد صريح للمحاذاة: RTL يمين وLTR شمال */
+html[dir="rtl"] .body-text p,
+html[dir="rtl"] .lp p,
+html[dir="rtl"] .item-summary,
+html[dir="rtl"] .section-intro{ text-align: right; }
+html[dir="ltr"] .body-text p,
+html[dir="ltr"] .lp p,
+html[dir="ltr"] .item-summary,
+html[dir="ltr"] .section-intro{ text-align: left; }
