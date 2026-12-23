@@ -2009,3 +2009,7 @@ html[dir="ltr"] .body-text p,
 html[dir="ltr"] .lp p,
 html[dir="ltr"] .item-summary,
 html[dir="ltr"] .section-intro{ text-align: left; }
+
+/* شارة «ع» على أقسام الموقع اللي لسه بالعربي بس (في الصفحات المترجمة) */
+.navtile-ar{display:inline-block;margin-inline-start:.35em;padding:.1em .32em;font-size:.7em;
+  line-height:1;border:1px solid currentColor;border-radius:4px;opacity:.6;vertical-align:middle}
