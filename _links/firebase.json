@@ -1,0 +1,199 @@
+{
+  "hosting": {
+    "public": ".",
+    "redirects": [
+      {
+        "source": "/",
+        "destination": "https://tarasina.alalamyatrading.com/",
+        "type": 301
+      },
+      {
+        "source": "/eras",
+        "destination": "https://tarasina.alalamyatrading.com/eras/",
+        "type": 301
+      },
+      {
+        "source": "/1859",
+        "destination": "https://tarasina.alalamyatrading.com/eras/pre-1859/",
+        "type": 301
+      },
+      {
+        "source": "/founding",
+        "destination": "https://tarasina.alalamyatrading.com/eras/founding/",
+        "type": 301
+      },
+      {
+        "source": "/1882",
+        "destination": "https://tarasina.alalamyatrading.com/eras/coal-strike-1882/",
+        "type": 301
+      },
+      {
+        "source": "/1919",
+        "destination": "https://tarasina.alalamyatrading.com/eras/revolution-1919/",
+        "type": 301
+      },
+      {
+        "source": "/1951",
+        "destination": "https://tarasina.alalamyatrading.com/eras/resistance-1951/",
+        "type": 301
+      },
+      {
+        "source": "/1956",
+        "destination": "https://tarasina.alalamyatrading.com/eras/tri-1956/",
+        "type": 301
+      },
+      {
+        "source": "/displacement",
+        "destination": "https://tarasina.alalamyatrading.com/eras/displacement/",
+        "type": 301
+      },
+      {
+        "source": "/canalidea",
+        "destination": "https://tarasina.alalamyatrading.com/eras/canal-idea/",
+        "type": 301
+      },
+      {
+        "source": "/farama",
+        "destination": "https://tarasina.alalamyatrading.com/eras/farama/",
+        "type": 301
+      },
+      {
+        "source": "/tinnis",
+        "destination": "https://tarasina.alalamyatrading.com/eras/tinnis/",
+        "type": 301
+      },
+      {
+        "source": "/heritage",
+        "destination": "https://tarasina.alalamyatrading.com/heritage/",
+        "type": 301
+      },
+      {
+        "source": "/photos",
+        "destination": "https://tarasina.alalamyatrading.com/heritage/photos/",
+        "type": 301
+      },
+      {
+        "source": "/radio",
+        "destination": "https://tarasina.alalamyatrading.com/radio/",
+        "type": 301
+      },
+      {
+        "source": "/gallery",
+        "destination": "https://tarasina.alalamyatrading.com/gallery/",
+        "type": 301
+      },
+      {
+        "source": "/words",
+        "destination": "https://tarasina.alalamyatrading.com/words/",
+        "type": 301
+      },
+      {
+        "source": "/stories",
+        "destination": "https://tarasina.alalamyatrading.com/stories/",
+        "type": 301
+      },
+      {
+        "source": "/khamisy",
+        "destination": "https://tarasina.alalamyatrading.com/stories/el-sayed-el-khamisy/",
+        "type": 301
+      },
+      {
+        "source": "/places",
+        "destination": "https://tarasina.alalamyatrading.com/places/",
+        "type": 301
+      },
+      {
+        "source": "/archive",
+        "destination": "https://tarasina.alalamyatrading.com/archive/",
+        "type": 301
+      },
+      {
+        "source": "/sources",
+        "destination": "https://tarasina.alalamyatrading.com/sources/",
+        "type": 301
+      },
+      {
+        "source": "/search",
+        "destination": "https://tarasina.alalamyatrading.com/search/",
+        "type": 301
+      },
+      {
+        "source": "/contents",
+        "destination": "https://tarasina.alalamyatrading.com/contents/",
+        "type": 301
+      },
+      {
+        "source": "/about",
+        "destination": "https://tarasina.alalamyatrading.com/about/",
+        "type": 301
+      },
+      {
+        "source": "/submit",
+        "destination": "https://tarasina.alalamyatrading.com/submit/",
+        "type": 301
+      },
+      {
+        "source": "/lesseps",
+        "destination": "https://tarasina.alalamyatrading.com/lesseps-statue/",
+        "type": 301
+      },
+      {
+        "source": "/app",
+        "destination": "https://tarasina.alalamyatrading.com/app/",
+        "type": 301
+      },
+      {
+        "source": "/socle",
+        "destination": "https://tarasina.alalamyatrading.com/lesseps-socle/",
+        "type": 301
+      },
+      {
+        "source": "/symbol",
+        "destination": "https://tarasina.alalamyatrading.com/lesseps-symbol/",
+        "type": 301
+      },
+      {
+        "source": "/whoasked",
+        "destination": "https://tarasina.alalamyatrading.com/lesseps-who-asked/",
+        "type": 301
+      },
+      {
+        "source": "/corvee",
+        "destination": "https://tarasina.alalamyatrading.com/lesseps/lesseps-corvee/",
+        "type": 301
+      },
+      {
+        "source": "/lesseps/p1",
+        "destination": "https://tarasina.alalamyatrading.com/lesseps-statue/p1/",
+        "type": 301
+      },
+      {
+        "source": "/lesseps/p2",
+        "destination": "https://tarasina.alalamyatrading.com/lesseps-statue/p2/",
+        "type": 301
+      },
+      {
+        "source": "/lesseps/p3",
+        "destination": "https://tarasina.alalamyatrading.com/lesseps-statue/p3/",
+        "type": 301
+      },
+      {
+        "source": "/lesseps/p4",
+        "destination": "https://tarasina.alalamyatrading.com/lesseps-statue/p4/",
+        "type": 301
+      },
+      {
+        "source": "/lesseps/p5",
+        "destination": "https://tarasina.alalamyatrading.com/lesseps-statue/p5/",
+        "type": 301
+      },
+      {
+        "source": "/lesseps/entity",
+        "destination": "https://tarasina.alalamyatrading.com/lesseps-statue/entity/",
+        "type": 301
+      }
+    ],
+    "cleanUrls": true,
+    "site": "tarasina-links"
+  }
+}
