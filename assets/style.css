@@ -1239,21 +1239,25 @@ button { font-size: 18px; }
 }
 @media (min-width: 1024px) { .mainnav { gap: 0; } .mainnav .navtile { padding: 12px 5px; } }
 .site-footer svg.footer-mark { height: 54px; width: auto; display: block; margin-bottom: 10px; }
-/* ===== الشعار الرسمي (صفحة التراسينة / تراث وأصالة) — ٢٤ ديسمبر ٢٠٢٦ ===== */
-.site-title .brandlogo { height: 72px; width: auto; display: block; flex: 0 0 auto;
+/* ===== الشعار الرسمي (التراسينة) — ٢٤ ديسمبر ٢٠٢٦ ===== */
+.site-title .brandlogo { display: block; flex: 0 0 auto; width: auto; height: auto;
+  max-height: 96px; max-width: min(100%, 320px); object-fit: contain;
   border-radius: 8px; box-shadow: 0 3px 10px var(--shadow); }
-.site-footer img.footer-brandlogo { height: 62px; width: auto; display: block; margin-bottom: 10px;
+.site-footer img.footer-brandlogo { display: block; width: auto; height: auto; max-height: 64px;
+  max-width: 200px; object-fit: contain; margin-bottom: 10px;
   border-radius: 8px; box-shadow: 0 2px 8px var(--shadow); }
-header.wrap > .brandbar img.brandlogo { height: 96px; width: auto; display: block;
-  border-radius: 10px; box-shadow: 0 2px 6px var(--shadow); }
-@media (max-width: 1023px) { .site-title .brandlogo { height: 66px; } }
-@media (min-width: 1024px) {
-  .site-title .brandlogo { height: 118px; }
-  body.inner .site-title .brandlogo { height: 92px; }
-}
+header.wrap > .brandbar img.brandlogo { display: block; width: auto; height: auto; max-height: 100px;
+  max-width: 200px; object-fit: contain; border-radius: 10px; box-shadow: 0 2px 6px var(--shadow); }
 @media (max-width: 600px) {
-  header.wrap > .brandbar img.brandlogo { height: 64px; }
-  .site-footer img.footer-brandlogo { height: 54px; }
+  .site-title .brandlogo { max-height: 84px; max-width: 210px; }
+  header.wrap > .brandbar img.brandlogo { max-height: 64px; max-width: 130px; }
+  .site-footer img.footer-brandlogo { max-height: 56px; max-width: 170px; }
+}
+@media (min-width: 1024px) {
+  .site-title .brandlogo { max-height: 120px; max-width: 400px; }
+  body.inner .site-title .brandlogo { max-height: 96px; max-width: 320px; }
+  header.wrap > .brandbar img.brandlogo { max-height: 100px; max-width: 240px; }
+}
 }
 
 /* ===== صفحة المراجع ===== */
