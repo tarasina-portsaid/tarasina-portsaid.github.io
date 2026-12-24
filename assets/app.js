@@ -1,4 +1,4 @@
-/* تراسينه — سكربت النسخة الثابتة: الثيمات، حجم الخط، الفلاتر، والاستمارة. */
+/* التراسينة — سكربت النسخة الثابتة: الثيمات، حجم الخط، الفلاتر، والاستمارة. */
 (function () {
     var THEMES = ['cover', 'blue', 'brand', 'calm'];
     var ZOOMS = { md: 1, lg: 1.08, xl: 1.16 };
@@ -266,7 +266,7 @@
 
         function message() {
             return [
-                'حكايتي لتراسينه - توثيق تراث بورسعيد',
+                'حكايتي للتراسينة - توثيق تراث بورسعيد',
                 'رقم مرجعي: ' + ref,
                 name.value.trim() ? 'الاسم: ' + name.value.trim() : 'الاسم: بدون اسم',
                 area.value.trim() ? 'الحي: ' + area.value.trim() : '',
@@ -278,7 +278,7 @@
         }
 
         function subject() {
-            return 'حكايتي لتراسينه — ' + (name.value.trim() || 'بدون اسم') + ' — ' + ref;
+            return 'حكايتي للتراسينة — ' + (name.value.trim() || 'بدون اسم') + ' — ' + ref;
         }
 
         function refresh() {

@@ -1,4 +1,4 @@
-/* تراسينه — نسخة ثابتة. كل الألوان متغيرات، والثيمات بتتغير من data-theme على html. */
+/* التراسينة — نسخة ثابتة. كل الألوان متغيرات، والثيمات بتتغير من data-theme على html. */
 :root,
 html[data-theme="cover"] {
   --page: #fbf6ee;
@@ -381,7 +381,7 @@ details.fold > summary { gap: 8px; }
   .tl-panel > * { min-width: 0; }
 }
 
-/* قسم «من صفحة تراسينه» */
+/* قسم «من صفحة التراسينة» */
 .fbposts { display: grid; gap: 18px; margin-top: 14px; }
 .fbpost { border: 1px solid var(--hairline); border-radius: 14px; background: var(--card); padding: 16px; }
 .fbpost-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; margin-bottom: 8px; }
@@ -879,7 +879,7 @@ a { color: #5E241A; }
 input::placeholder, textarea::placeholder, .search-input::placeholder { color: #3A2A1B; opacity: 1; }
 input, textarea, select { color: var(--ink); }
 
-/* السطر الرسمي تحت اسم تراسينه: واضح ومقروء على الموبايل */
+/* السطر الرسمي تحت اسم التراسينة: واضح ومقروء على الموبايل */
 @media (max-width: 600px) { .site-fact { font-size:19px; max-width: 26ch; } }
 
 /* ===== هالة ورقية خفيفة حول الحبر: إبراز طبيعي مش outline ===== */
@@ -892,7 +892,7 @@ h1, h2, h3, .site-title, div.site-title, .item-title, .section-heading, .page h2
 .btn, .btn *, .status-line, .tag, .card-era, [aria-pressed="true"], [aria-pressed="true"] *,
 .radbtn[aria-pressed="true"], .radbtn[aria-pressed="true"] * { text-shadow: none; }
 
-/* ===== لوحة حروف تراسينه (SVG) ===== */
+/* ===== لوحة حروف التراسينة (SVG) ===== */
 .wm-h1 { margin: 4px 0 0; }
 .wm-h1 a { display: block; }
 .wordmark-svg { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; }
@@ -1190,7 +1190,7 @@ button { font-size: 18px; }
 .site-footer a { color: var(--heading); }
 .site-footer .fhead { color: var(--heading); }
 
-/* اسم تراسينه على الموبايل أكبر */
+/* اسم التراسينة على الموبايل أكبر */
 @media (max-width: 1023px) {
   .site-title { font-size: clamp(52px, 13vw, 60px); line-height: 1.05; }
   .site-fact { font-size: 21px; }
