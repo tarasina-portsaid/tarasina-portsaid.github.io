@@ -97,7 +97,7 @@ img { max-width: 100%; }
   background: #F8F1E2;
 }
 .cover-rule { height: 2px; background: var(--accent); opacity: 0.85; margin: 10px 0 14px; border-radius: 2px; }
-.brandbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 18px 0 6px; }
+.brandbar { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 14px; margin: 18px 0 6px; }
 .flag { width: clamp(180px, 26vw, 330px); height: auto; object-fit: contain; display: block; border-radius: 6px; box-shadow: 0 2px 6px var(--shadow); }
 .mark { width: clamp(100px, 13vw, 180px); height: auto; border-radius: 50%; display: block; box-shadow: 0 2px 6px var(--shadow); }
 .site-title { font-size: clamp(38px, 7.6vw, 58px); font-weight: 700; line-height: 1.12; text-align: center; margin: 6px 0 2px; color: var(--heading); }
@@ -1211,20 +1211,31 @@ button { font-size: 18px; }
 .site-title svg.brandmark { height: 68px; width: auto; display: block; flex: 0 0 auto; }
 .site-title .branddot { height: 31px; width: 31px; border-radius: 50%; object-fit: cover; flex: 0 0 auto;
   border: 2px solid rgba(199,154,78,.9); }
-.site-title .flag { height: 48px; width: auto; flex: 0 0 auto; border: 1px solid rgba(90,60,30,.25); }
+.site-title .flag { height: 64px; width: auto; flex: 0 0 auto; border: 1px solid rgba(90,60,30,.25); }
+.site-title .brandcircle, .brandbar img.brandcircle { height: 64px; width: auto; max-width: none; flex: 0 0 auto; border-radius: 50%; background: transparent; box-shadow: none; }
 @media (max-width: 1023px) {
   .site-title svg.brandmark { height: 64px; }
   .site-title .branddot { height: 40px; width: 40px; }
-  .site-title .flag { height: 56px; }
+  .site-title .flag { height: 76px; }
+  .site-title .brandcircle, .brandbar img.brandcircle { height: 76px; }
   .site-title .brandline { gap: 12px; flex-wrap: wrap; }
+@media (max-width: 600px) {
+  /* الموبايل: الدائري والعلم كبار في صف واحد، والشعار المربع تحتهم — وضوح أولًا */
+  .site-title .brandline { gap: 14px 18px; }
+  .site-title .flag { height: 100px; order: 1; }
+  .site-title .brandcircle { height: 100px; order: 2; }
+  .site-title .brandlogo { order: 3; max-height: 76px; max-width: 120px; }
+}
 }
 @media (min-width: 1024px) {
   .site-title svg.brandmark { height: 104px; }
   .site-title .branddot { height: 76px; width: 76px; }
-  .site-title .flag { height: 90px; }
+  .site-title .flag { height: 122px; }
+  .site-title .brandcircle, .brandbar img.brandcircle { height: 122px; }
   body.inner .site-title svg.brandmark { height: 68px; }
   body.inner .site-title .branddot { height: 46px; width: 46px; }
-  body.inner .site-title .flag { height: 60px; }
+  body.inner .site-title .flag { height: 80px; }
+  body.inner .site-title .brandcircle, body.inner .brandbar img.brandcircle { height: 80px; }
 }
 .site-title a { display: block; }
 
