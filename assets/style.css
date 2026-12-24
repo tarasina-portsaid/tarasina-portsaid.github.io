@@ -1258,7 +1258,6 @@ header.wrap > .brandbar img.brandlogo { display: block; width: auto; height: aut
   body.inner .site-title .brandlogo { max-height: 96px; max-width: 320px; }
   header.wrap > .brandbar img.brandlogo { max-height: 100px; max-width: 240px; }
 }
-}
 
 /* ===== صفحة المراجع ===== */
 .refs-block { margin: 26px 0 10px; }
