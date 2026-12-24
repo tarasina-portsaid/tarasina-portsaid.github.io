@@ -1,7 +1,7 @@
 /* تراسينه — service worker
    بيخزّن صفحات الموقع وأصوله بعد أول زيارة عشان يفتح أوفلاين.
    الإصدار في V: لو غيّرت الاستراتيجية زوّد الرقم عشان الكاش القديم يتمسح. */
-const V = 'ts-v6';
+const V = 'ts-v7';
 const CORE = 'ts-core-' + V;
 const PAGES = 'ts-pages-' + V;
 const IMG = 'ts-img-' + V;
@@ -24,7 +24,7 @@ const PRE = [
   'assets/style.css',
   'assets/app.js',
   'assets/pwa-app.js',
-  'assets/img/logo.jpg',
+  'assets/img/brand-official-800.webp',
   'assets/img/cover.jpg',
   'assets/img/paper-mobile.webp',
   'assets/img/paper-desktop.webp',
