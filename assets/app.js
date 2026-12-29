@@ -258,6 +258,7 @@
         var copy = form.querySelector('[data-copy]');
         var consent = form.querySelector('[data-consent]');
         var fb = form.querySelector('[data-fb]');
+        var mail = form.querySelector('[data-mail]'); // مفيش عنصر بالاسم ده في الصفحة؛ بيفضل null والبلوك اللي تحت بيتخطى
         var FB = 'https://www.facebook.com/share/18ZYJCBV1z/';
         var CONSENT = 'أوافق على نشر المادة دي لمشروع ذاكرة بورسعيد الحية (مبادرة توثيق تراث بورسعيد).';
 
